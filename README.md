@@ -1,25 +1,41 @@
 # IEEE 荣誉班学科竞赛项目管理系统 · 选题 10
 
-Python 3.10+、SQLite 3.31+、原生 JavaScript。28 张实体表、8 个视图、3 类用户、3 个顶层页面、27 个业务动作。仅供本机演示。
+MySQL Community Server 8.0.46、Python 3.12、PyMySQL 与原生 JavaScript。系统支持竞赛办、学生、指导教师三类登录角色，通过项目管理、竞赛库和查询统计三个页面提供 27 个业务动作。
 
-## 运行与验收
+## Windows 快速开始
 
-在可写目录解压后双击 `启动协作版.cmd`，或在根目录运行以下命令。只需 Python 标准库。
+首次安装请按 [MySQL 部署与备份指南](docs/mysql80-deployment.md) 启动 MySQL、创建 ieee_competition 空库及独立的应用和测试账号。使用管理员在仓库根目录启动 mysql 客户端，依次执行以下命令。
 
-```sh
-python -B verify_studio.py
-python -B studio.py --open
+```sql
+USE ieee_competition;
+SOURCE sql/mysql80/schema_mysql80.sql
 ```
 
-浏览器打开 [项目管理](http://127.0.0.1:8766/)。退出服务使用 Ctrl+C。验证脚本在项目内新建临时库，结束时自动清理，成功输出 `21/21 PASS`。前 18 项覆盖原有流程，新增 3 项验证五级规则与九项赛事资料、分类和链接校验、编辑授权及跨连接持久化。验证不需要启动服务。
+结构只导入一次。首次启动时应用自动加载基础演示数据，建立账号和九个项目。后续启动保留已有数据。下面的 PowerShell 命令使用 Python 3.12；已有虚拟环境时跳过第一行。
 
-首次启动约需数秒，程序按 `studio_v4/schema.sql` → `demo.sql` → `seed.py` 在一个事务中建库、填充九个项目和演示账号，默认保存到根目录 `studio.db`。结构版本为 5。重复启动保留修改。遇到旧版数据库（包括缺少竞赛资料字段的早期 v5）时会停止初始化并保留原文件，不自动迁移。需要独立演示环境或默认端口占用时，使用新库名和空闲端口。
-
-```sh
-python -B studio.py --db rehearsal.db --port 8798 --open
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-[SQL 基线](docs/studio_baseline_v5.sql) 可直接导入空库，保留生成时的届次和截止日期。需要按运行日期重新生成开放赛项时，请用新库启动。
+在 .env 填入本机应用和测试账号的口令。两个入口分别运行同一套 27 项验收，各自使用隔离测试库。成功输出 `27/27 PASS`。
+
+```powershell
+.\.venv\Scripts\python.exe -B verify_studio.py
+.\.venv\Scripts\python.exe -B studio_v4/verify_flows.py
+.\.venv\Scripts\python.exe -B studio.py --open
+```
+
+日常使用时，启动 MySQL 后双击 `启动协作版.cmd`，浏览器进入 [项目管理](http://127.0.0.1:8766/)。使用 Ctrl+C 停止应用。项目上级已有 ZIP 版实例时可通过 `..\mysql80-runtime\start-mysql.cmd` 启动数据库。
+
+## 课程设计交付
+
+- [离线 HTML 报告](课程设计报告.html)（需保留 docs/models） · [A4 版 PDF](docs/课程设计报告_MySQL80.pdf)
+- [概念模型 CDM](docs/models/cdm_full.svg) · [逻辑模型 LDM](docs/models/ldm_full.svg) · [物理模型 PDM](docs/models/pdm_mysql80_full.svg) · [模型元数据及 DOT 源文件](docs/models/)
+- [完整结构脚本](sql/mysql80/schema_mysql80.sql) · [分卷脚本](sql/mysql80/) · [模型复核与报告导出](docs/mysql80-deployment.md)
+- 28 张表、39 组外键、42 个 CHECK、8 个视图、13 个显式索引、31 个触发器。存储过程 `sp_review_practice_credit` 负责审核与跨届替代，函数 `fn_student_effective_credits` 汇总当前有效学分。
+- 历史 SQLite 文件 [schema.sql](studio_v4/schema.sql) 和 [studio_baseline_v5.sql](docs/studio_baseline_v5.sql) 仅供追溯。部署使用 sql/mysql80 下的文件。
 
 ## 演示登录
 
@@ -50,30 +66,16 @@ python -B studio.py --db rehearsal.db --port 8798 --open
 - 竞赛级别按国际级、国家级、省级、市级、校级初始化，五级均有示例认定规则。学科类别从七个方向中选择。推免类别参考深圳大学教务部[《深圳大学本科生学科竞赛管理办法（修订）》](https://jwb.szu.edu.cn/info/1358/2016.htm)中的三级分类，另设「未纳入推免」。具体赛项能否认定、成员排名和奖项要求以当年教务部清单及学院推免细则为准。实践学分仍按竞赛级别与奖等核定。
 - 九项分类均为演示。I类为数学建模、电子设计，II类为智能汽车、计算机设计、中国高校计算机大赛、信息安全、工程创新，III类为广东省创新赛，深圳市模拟赛未纳入推免。校内组队人数和截止时间仅用于演示，正式报名请核对当届章程。
 - 工程创新、广东省创新采用对应参考赛事资料。深圳市模拟赛参考[深圳“逐梦杯”](https://hrss.sz.gov.cn/ztfw/jycy/zx/content/post_2000232.html)，未设官网。电赛链接指向[电赛培训网信息发布栏](https://www.nuedc-training.com.cn/index/news)，大数据赛项指向[清华大学赛事页](https://nercbds.tsinghua.edu.cn/bdc.html)。智能汽车和工程实践使用 HTTP 公告页，请勿在非加密页面提交个人信息。
-- 竞赛分类与官网链接由服务端和 SQLite 双重校验。链接可留空，仅允许 `https://` 或 `http://`，前端核验后以新标签页打开并设置 `noopener noreferrer`。
+- 竞赛分类与官网链接由服务端和 MySQL 双重校验。链接可留空，仅允许 `https://` 或 `http://`，前端核验后以新标签页打开并设置 `noopener noreferrer`。
 
-## Gitee 与交付
+## Git 与 Gitee
 
-* **Gitee 仓库地址**：https://gitee.com/siri-tian/ieee-competition-management-system.git
+主分支为 `master`。获取完整仓库后，在根目录按部署指南操作。静态托管仅能展示报告，运行系统需要本机 Python 服务和 MySQL。
 
-保留根目录 [课程设计报告](课程设计报告.html)、启动和验证入口、完整 `studio_v4/` 目录、`docs/` 文档与演示视频。报告内含离线 SVG、模型、SQL 示例和测试矩阵。他人获取与部署方式：
-
-```sh
+```powershell
 git clone https://gitee.com/siri-tian/ieee-competition-management-system.git
-cd ieee-competition-management-system
-python -B verify_studio.py
-python -B studio.py --open
+Set-Location ieee-competition-management-system
+git log --oneline
 ```
 
-本地首次推送到 Gitee：
-
-```sh
-git init -b master
-git add .
-git status --short
-git commit -m "feat: 完成选题 10 学科竞赛项目管理系统（精简高分版）"
-git remote add origin https://gitee.com/siri-tian/ieee-competition-management-system.git
-git push -u origin master
-```
-
-提交前核对暂存区。排除数据库、备份、个人凭证及真实师生材料。公开演示密码只适用于虚构数据。应用绑定本机回环地址，需要 Python 进程运行，静态托管只能展示 HTML 报告。
+提交前核对暂存内容。请勿提交 .env、数据库备份、真实师生材料和个人凭据。演示口令仅用于虚构数据。
