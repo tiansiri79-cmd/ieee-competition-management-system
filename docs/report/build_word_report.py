@@ -1,4 +1,5 @@
 """Build editable Word and HTML from the same content. Run render.cjs for the PDF."""
+import base64
 import json
 import shutil
 from html import escape
@@ -6,6 +7,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from docx import Document
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.shared import RGBColor
 from docx.shared import Pt, Mm
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -16,7 +19,8 @@ ROOT = HERE.parents[1]
 NAME = '深圳大学数据库系统实验4报告_2024401045_田希睿'
 DOC = HERE.parent / (NAME+'.docx')
 PAGES = 'https://tiansiri79-cmd.github.io/ieee-competition-management-system/'
-REPO = 'https://github.com/tiansiri79-cmd/ieee-competition-management-system.git'
+REPO = 'https://github.com/tiansiri79-cmd/ieee-competition-management-system'
+review_links = [('项目源码  ·  GitHub', REPO), ('在线交互演示  ·  GitHub Pages', PAGES)]
 # Original English numbered text, including the template's eight-entity minimum.
 english = """I. Objectives:
 1. Master database design methods;
@@ -71,6 +75,9 @@ body{counter-reset:sheet}.sheet{position:relative;counter-increment:sheet}
 main{display:flow-root}p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#173f66}
 .cover{border-top:1.5pt solid black;text-align:center}.field{font:14pt/26pt SimSun;display:flex;width:140mm;margin:0 auto 13pt;text-align:left}
 .field span{width:32mm;white-space:pre}.field b{flex:1;text-align:center;border-bottom:1px solid black;font-weight:400}
+.review{width:148mm;max-width:100%;margin:32pt auto 0;padding:9pt 13pt;background:#eff6fc;border:1pt solid #9ebbd4;border-left:3pt solid #275c88;text-align:left;color:#183e61;print-color-adjust:exact}
+.review b,.review a{display:block;line-height:16pt;overflow-wrap:anywhere}
+.review b{font-size:11.5pt}.review a{font-size:11pt;color:#114f84}.review a+b{margin-top:6pt}
 .figure{display:block;max-width:100%;margin:6pt auto 0}.figure img{width:100%;display:block}
 .data{table-layout:fixed;margin:4pt 0}.data td{font:inherit;padding:var(--gap) 4pt;vertical-align:middle;overflow-wrap:anywhere;border:.6pt solid #8c9da9}.data tr:nth-child(odd){background:#f3f6f8}.data tr:first-child{font-weight:bold;background:#dce8f0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,SimSun,monospace;margin:5pt 0;padding:3pt 6pt;background:#edf3f7}
@@ -91,6 +98,17 @@ def start():
     html.append('<div class="sheet"><main'+(' class="cover"' if page==1 else '')+'>')
 
 
+def word_link(p, url, size):
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('r:id'), p.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = p.add_run(url)
+    run.font.size = Pt(size)
+    run.font.underline = True
+    run.font.color.rgb = RGBColor.from_string('114F84')
+    link.append(run._r)
+    p._p.append(link)
+
+
 def text(s,size=10.5,line=14,before=0,bold=False,align=0,link=False):
     global new_page
     p=doc.add_paragraph()
@@ -100,12 +118,14 @@ def text(s,size=10.5,line=14,before=0,bold=False,align=0,link=False):
     new_page=False
     fmt.line_spacing=Pt(line)
     fmt.space_before=Pt(before)
-    r=p.add_run(s)
-    r.font.size=Pt(size)
-    r.bold=bold
     content=escape(s)
     if link:
+        word_link(p,s,size)
         content=f'<a href="{content}">{content}</a>'
+    else:
+        r=p.add_run(s)
+        r.font.size=Pt(size)
+        r.bold=bold
     align_name=['left','center','right'][align]
     html.append(f'<p style="font-size:{size}pt;line-height:{line}pt;margin-top:{before}pt;text-align:{align_name};font-weight:{700 if bold else 400}">{content}</p>')
     return p
@@ -236,7 +256,44 @@ for i,(k,v) in enumerate(fields):
     r.font.size=Pt(14)
     r.underline=True
     html.append(f'<div class="field"><span>{k}：</span><b>{v}</b></div>')
-text(date,14,26,180,align=2)
+
+# Use a native table and external hyperlinks so the cover remains editable.
+doc.add_paragraph().paragraph_format.line_spacing = Pt(32)
+panel = doc.add_table(rows=1, cols=1)
+panel.autofit = False
+panel.alignment = 1
+panel.columns[0].width = Mm(148)
+cell = panel.cell(0,0)
+cell.width = Mm(148)
+props = cell._tc.get_or_add_tcPr()
+edges = OxmlElement('w:tcBorders')
+for side in ('top','left','bottom','right'):
+    edge = OxmlElement('w:'+side)
+    edge.set(qn('w:val'), 'single')
+    edge.set(qn('w:sz'), '24' if side=='left' else '8')
+    edge.set(qn('w:color'), '275C88' if side=='left' else '9EBBD4')
+    edges.append(edge)
+props.append(edges)
+shade(props,'EFF6FC')
+html.append('<div class="review">')
+for i,(label,url) in enumerate(review_links):
+    p = cell.add_paragraph() if i else cell.paragraphs[0]
+    p.paragraph_format.space_before = Pt(6 if i else 9)
+    p.paragraph_format.left_indent = Pt(7)
+    p.paragraph_format.line_spacing = Pt(16)
+    r = p.add_run(label)
+    r.bold = True
+    r.font.size = Pt(11.5)
+    r.font.color.rgb = RGBColor.from_string('183E61')
+    p = cell.add_paragraph()
+    p.paragraph_format.left_indent = Pt(7)
+    p.paragraph_format.line_spacing = Pt(16)
+    if i:
+        p.paragraph_format.space_after = Pt(9)
+    word_link(p,url,11)
+    html.append(f'<b>{escape(label)}</b><a href="{url}">{url}</a>')
+html.append('</div>')
+text(date,14,26,54,align=2)
 
 start()
 for s in english:
@@ -482,7 +539,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe -B studio.py --open""")
 sub('6.2　Git 版本记录与远程地址')
 prose('master 保留 V4 基线 9a68532、MySQL 迁移 539a980、模型核验 dc625d7、部署指南 c2ba212、静态交互 8342837 和初版模板报告 782061b。提交前排除口令、虚拟环境、备份和临时库。以下为本地配置的远程地址。')
-text('github　'+REPO,10,15,4)
+text(REPO,10.5,15,4,link=True)
 text('origin　https://gitee.com/siri-tian/ieee-competition-management-system.git',10,15,2)
 
 title('6.3　真实 MySQL 回归测试矩阵')
@@ -522,9 +579,29 @@ start()
 heading('VII. Academic Integrity Statement')
 text(pledge,12,15,3)
 text(signature,12,16,8)
-html.append('<div style="height:47pt"></div>')
-sp=doc.add_paragraph()
-sp.paragraph_format.line_spacing=Pt(47)
+# Crop only transparent margins in the document, retaining the original PNG.
+ink = HERE/'signature_tianxirui.png'
+with Image.open(ink) as img:
+    img.verify()
+with Image.open(ink) as img:
+    w,h = img.size
+    x,y,right,bottom = img.getchannel('A').getbbox()
+scale = 38 / (right-x)
+sp = doc.add_paragraph()
+sp.paragraph_format.line_spacing = 1.0
+sp.paragraph_format.space_before = Pt(7)
+sp.paragraph_format.space_after = Pt(12)
+sign = sp.add_run().add_picture(str(ink),width=Mm(38),height=Mm((bottom-y)*scale))
+sign._inline.docPr.set('descr','田希睿手写签名')
+crop = OxmlElement('a:srcRect')
+for key,ratio in zip('ltrb',(x/w,y/h,1-right/w,1-bottom/h)):
+    crop.set(key,str(round(100000*ratio)))
+sign._inline.xpath('.//pic:blipFill')[0].insert(1,crop)
+encoded = base64.b64encode(ink.read_bytes()).decode('ascii')
+html.append(f'<div style="margin:7pt 0 12pt;height:{(bottom-y)*scale}mm;position:relative">'
+            f'<img alt="田希睿手写签名" style="position:absolute;width:{w*scale}mm;left:{-x*scale}mm;top:{-y*scale}mm;'
+            f'clip-path:inset({y*scale}mm {(w-right)*scale}mm {(h-bottom)*scale}mm {x*scale}mm)" '
+            f'src="data:image/png;base64,{encoded}"></div>')
 table=doc.add_table(rows=2,cols=1)
 table.style='Table Grid'
 for i,h in enumerate([184,60]):
@@ -554,9 +631,15 @@ assert page==22 and len(out.tables)>10
 assert sum(bool(p.paragraph_format.page_break_before) for p in out.paragraphs)==21
 assert any(len(t.rows)==29 and t.cell(0,1).text=='表名' for t in out.tables)
 assert any(len(t.rows)==28 and t.cell(0,1).text=='核验内容' for t in out.tables)
-assert len(out.inline_shapes)==11 and len(out.tables[-1].rows)==2
+assert len(out.inline_shapes)==12 and len(out.tables[-1].rows)==2
+def links_in(element):
+    return [out.part.rels[a.get(qn('r:id'))].target_ref for a in element.xpath('.//w:hyperlink')]
+assert links_in(out.tables[0]._tbl)==[REPO,PAGES]
+assert links_in(out._element.body)==[REPO,PAGES,PAGES,REPO]
+assert out.tables[-1]._tbl.getprevious().xpath('.//a:srcRect')
 assert all(s in out.tables[-1].cell(0,0).text for s in ['Instructor Comments:','Grade:','Instructor Signature:'])
 with ZipFile(DOC) as z:
     assert z.testzip() is None
-    assert len([f for f in z.namelist() if f.startswith('word/media/') and f.endswith('.png')])==11
-print('PASS DOCX 7 sections, template text, student fields, 11 PNGs, instructor table')
+    media = [f for f in z.namelist() if f.startswith('word/media/') and f.endswith('.png')]
+    assert len(media)==12 and any(z.read(f)==ink.read_bytes() for f in media)
+print('PASS DOCX 7 sections, 4 hyperlinks, 11 figures, original signature, instructor table')

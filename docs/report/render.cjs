@@ -34,13 +34,23 @@ async function main(){
         })
       })
       console.log(file,qa.map((v,i)=>[i+1,v.free,...v.overflow]))
-      if(await p.locator('main img').count()!==11)throw Error('Unexpected figure count')
+      const links=['https://github.com/tiansiri79-cmd/ieee-competition-management-system',
+                   'https://tiansiri79-cmd.github.io/ieee-competition-management-system/']
+      for(const url of links){
+        if(await p.locator('.cover a[href="'+url+'"]').count()!==1 ||
+           await p.locator('main a[href="'+url+'"]').count()!==2)throw Error('Missing review link '+url)
+      }
+      if(await p.locator('main img').count()!==12 ||
+         await p.locator('.sheet:last-child img[alt="田希睿手写签名"]').count()!==1)throw Error('Unexpected figure or signature count')
       if(qa.length!==22||qa.some(x=>x.free<50||x.overflow.length))throw Error('A4 layout failed')
       if(file.startsWith('site'))continue
       await p.evaluate(()=>{
         for(const a of document.links)if(a.protocol==='file:')a.href='https://tiansiri79-cmd.github.io/ieee-competition-management-system/'+a.getAttribute('href').replace(/^docs\/(report\/)?/,'')
       })
       const pdf=await p.pdf({path:path.resolve(root,'docs',doc+'.pdf'),printBackground:true,preferCSSPageSize:true})
+      for(const url of links){
+        if(pdf.toString('latin1').split('/URI ('+url+')').length<3)throw Error('Missing PDF link '+url)
+      }
       if((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length!==22||pdf.includes('file:///'))throw Error('PDF audit failed')
     }
     console.log('PASS 22 A4 pages / no broken images or overflow')
