@@ -1,0 +1,17 @@
+__pycache__/
+*.db*
+*.登录信息.txt
+backups/
+.venv/
+.env
+.env.*
+!.env.example
+my.ini
+.my.cnf
+mysql.local.*
+mysql-data/
+*.sqlite*
+*.py[cod]
+.pytest_cache/
+*.bak
+*.log

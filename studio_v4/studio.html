@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学科竞赛项目管理系统</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/studio.css">
+</head>
+<body>
+<section id="gate" hidden>
+ <div class="welcome"><img src="/assets/college.png" alt="深圳大学人工智能学院">
+ <div><small>IEEE 荣誉班　 /　竞赛协作空间</small><h1>学科竞赛<br>项目管理系统</h1><p>项目申报　 /　团队协作　 /　成果认定</p></div>
+ <small>数据库课程设计　·　选题 10</small></div>
+ <div class="access"><form id="signin">
+ <h2>登录工作空间</h2><p>选择演示身份，或输入个人账号</p>
+ <div id="demo"></div>
+ <label>账号<input name="login" autocomplete="username" required></label>
+ <label>密码<input type="password" name="password" autocomplete="current-password" required></label>
+ <button class="primary" type="submit">登录</button><output role="alert"></output>
+ <small>仅供本机演示 · 初始密码 Demo@2026</small>
+ </form></div>
+</section>
+<div id="app" hidden>
+ <header><div class="wrap top"><a href="/" class="brand"><img src="/assets/college.png" alt="深圳大学人工智能学院"></a>
+ <nav><a href="/">项目管理</a><a href="/events">竞赛库</a><a href="/query">查询统计</a></nav>
+ <button id="profile"></button><button id="logout">退出</button></div></header>
+ <main class="wrap"><div id="view"></div></main>
+</div>
+<dialog id="drawer"><div class="dialog-bar"><button id="return" hidden>← 返回</button><h2></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div><script type="module" src="/assets/studio.js"></script>
+</body></html>
