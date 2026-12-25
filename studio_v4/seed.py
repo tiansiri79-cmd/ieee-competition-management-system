@@ -84,7 +84,7 @@ CATALOG={
 def date_history(db,bid,today,days):
     """在建库事务内为已生成的记录补上演示时间。业务日志存 UTC，截止和到期日用本地时间。"""
     def stamp(day,hour,minute):
-        local=datetime.combine(today+timedelta(days=day),time(hour,minute))
+        local=datetime.combine(today+timedelta(days=day),time(hour,minute),tzinfo=timezone(timedelta(hours=8)))
         return local.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
 
     # 同一次申报动作及其触发的状态变更共用时间。
@@ -95,26 +95,26 @@ def date_history(db,bid,today,days):
         if state not in days:
             continue
         when=stamp(days[state],*clock)
-        db.execute('UPDATE 状态历史 SET 变更时间=? WHERE 报名=? AND 状态=?',(when,bid,state))
+        db.execute('UPDATE 状态历史 SET 变更时间=%s WHERE 报名=%s AND 状态=%s',(when,bid,state))
         if state in actions:
-            db.execute('UPDATE 申报历史 SET 办理时间=? WHERE 报名=? AND 动作=?',(when,bid,actions[state]))
+            db.execute('UPDATE 申报历史 SET 办理时间=%s WHERE 报名=%s AND 动作=%s',(when,bid,actions[state]))
     if '训练' in days:
-        db.execute('UPDATE 训练记录 SET 记录时间=? WHERE 计划 IN (SELECT 编号 FROM 备赛计划 WHERE 报名=?)',
+        db.execute('UPDATE 训练记录 SET 记录时间=%s WHERE 计划 IN (SELECT 编号 FROM 备赛计划 WHERE 报名=%s)',
                    (stamp(days['训练'],18,20),bid))
     if '已提交' in days:
         # 首次提交进入“已提交”，后续版本和归档附件按实际写入顺序分日上传。
         files=db.execute("""SELECT m.编号 FROM 提交材料 m JOIN 作品 w ON m.作品=w.编号
-                            WHERE w.报名=? ORDER BY m.编号""",(bid,)).fetchall()
+                            WHERE w.报名=%s ORDER BY m.编号""",(bid,)).fetchall()
         for i,(file_id,) in enumerate(files):
-            db.execute('UPDATE 提交材料 SET 提交时间=? WHERE 编号=?',
+            db.execute('UPDATE 提交材料 SET 提交时间=%s WHERE 编号=%s',
                        (stamp(days['已提交']+i,*clocks['已提交']),file_id))
     if '学分申请' in days:
-        db.execute('UPDATE 实践申请 SET 提交时间=? WHERE 奖项 IN (SELECT 编号 FROM 奖项 WHERE 报名=?)',
+        db.execute('UPDATE 实践申请 SET 提交时间=%s WHERE 奖项 IN (SELECT 编号 FROM 奖项 WHERE 报名=%s)',
                    (stamp(days['学分申请'],11,30),bid))
 
 
 def seed_workspace(db):
-    today=date.today()
+    today=datetime.now(timezone(timedelta(hours=8))).date()
     for row in db.execute("""SELECT u.编号,u.身份,coalesce(s.学号,t.工号,'admin')
            FROM 用户 u LEFT JOIN 学生 s USING(编号) LEFT JOIN 教师 t USING(编号)"""):
         create(db,row[0],row[2],row[1],'Demo@2026')
@@ -168,11 +168,11 @@ def seed_workspace(db):
         if '备赛中' not in days: continue
         act(mentor,'报名审核',决定='通过',意见='分工清晰，同意参赛。')
         act(mentor,'制定计划',目标='完成原型测试与答辩彩排',到期日=str(today+timedelta(days=days['到期'])))
-        plan=db.execute('SELECT 编号 FROM 备赛计划 WHERE 报名=?',(n,)).fetchone()[0]
+        plan=db.execute('SELECT 编号 FROM 备赛计划 WHERE 报名=%s',(n,)).fetchone()[0]
         act(member,'记录训练',计划=plan,内容=f'{track}完成首轮对照实验，整理了 30 组测试数据。')
         act(1,'登记经费',用途='赛场交通' if n in (5,7) else '原型材料',金额分=8600+n*1200)
         if n in (5,7):
-            expense=db.execute('SELECT 编号 FROM 经费 WHERE 报名=?',(n,)).fetchone()[0]
+            expense=db.execute('SELECT 编号 FROM 经费 WHERE 报名=%s',(n,)).fetchone()[0]
             act(1,'登记差旅',经费=expense,出发地='深圳',目的地='广州' if n==5 else '珠海',事由='决赛答辩')
         if '已提交' not in days: continue
         if n==3:
@@ -184,7 +184,7 @@ def seed_workspace(db):
             if teacher!=mentor:
                 act(1,'指派盲评',评委=teacher)
         if '已评审' not in days: continue
-        for task,teacher in db.execute('SELECT 编号,教师 FROM 专家任务 WHERE 报名=?',(n,)):
+        for task,teacher in db.execute('SELECT 编号,教师 FROM 专家任务 WHERE 报名=%s',(n,)):
             act(teacher,'专家评分',任务=task,创新=90+n,技术=82+teacher,展示=88,意见='验证完整，建议扩大样本范围。')
         if '已获奖' not in days: continue
         act(1,'登记或更正结果',奖等='一等奖' if n==5 else '二等奖')

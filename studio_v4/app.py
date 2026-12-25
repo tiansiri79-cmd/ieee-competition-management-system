@@ -3,7 +3,7 @@ import base64
 import json
 import secrets
 from http.cookies import SimpleCookie
-import sqlite3
+from .db import SQL, DatabaseError, database_message, json_value
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import webbrowser
@@ -15,21 +15,10 @@ from .service import ROOT, connect, workspace, detail, attachment
 from .seed import seed_workspace
 
 
-def database_message(error):
-    detail=str(error)
-    if 'UNIQUE constraint failed:' in detail:
-        fields='、'.join(x.strip().split('.')[-1] for x in detail.split(':',1)[1].split(','))
-        return f'已有相同的{fields}记录，请检查后提交'
-    if 'FOREIGN KEY' in detail:
-        return '关联记录不存在，请刷新后重新选择'
-    if 'CHECK constraint' in detail or 'NOT NULL' in detail:
-        return '请检查各字段的内容和数值范围'
-    return detail
-
 class Handler(BaseHTTPRequestHandler):
     def reply(self, data, mime='application/json; charset=utf-8', status=200, cookie=None):
         if not isinstance(data,bytes):
-            data=json.dumps(data,ensure_ascii=False).encode()
+            data=json.dumps(data,ensure_ascii=False,default=json_value).encode()
         self.send_response(status)
         self.send_header('Content-Type',mime)
         self.send_header('Content-Length',str(len(data)))
@@ -68,7 +57,8 @@ class Handler(BaseHTTPRequestHandler):
             q=parse_qs(p.query)
             uid=self.identity(q.get('uid',[None])[0])
             with closing(connect(self.server.path)) as db:
-                db.execute('BEGIN')
+                db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+                db.execute('START TRANSACTION READ ONLY')
                 if p.path=='/workspace':
                     return self.reply(workspace(db,uid))
                 if p.path=='/detail':
@@ -82,6 +72,8 @@ class Handler(BaseHTTPRequestHandler):
             if p.path=='/workspace' and 'uid' not in q:
                 return self.reply(None)
             self.reply(str(e),status=401)
+        except DatabaseError as e:
+            self.reply(database_message(e),status=500)
         except (KeyError,ValueError,IndexError,TypeError):
             self.reply('资源不可用',status=400)
 
@@ -136,43 +128,63 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('请选择 1 字节至 5 MB 的文件')
                 data['附件']=(name,raw)
             with closing(connect(self.server.path)) as db,db:
-                db.execute('BEGIN IMMEDIATE')
                 result=flows.apply(db,uid,body['action'],data)
             self.reply(result or '已保存')
         except PermissionError as e:
             self.reply(str(e),status=401)
-        except sqlite3.Error as e:
+        except DatabaseError as e:
             self.reply(database_message(e),status=400)
         except (ValueError,KeyError,TypeError,IndexError,AttributeError,OverflowError) as e:
             self.reply(str(e) if isinstance(e,ValueError) else '请检查表单字段',status=400)
 
 
-def prepare_database(path):
+def prepare_database(path=None):
+    """DDL is installed separately. Seed only an empty, installed schema."""
     with closing(connect(path)) as db:
-        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table'").fetchone():
-            columns={r['name'] for r in db.execute('PRAGMA table_info(竞赛)')}
-            if db.execute('PRAGMA user_version').fetchone()[0]!=5 or not set(flows.EVENT_FIELDS)<=columns:
-                raise ValueError('请保留原库，使用 --db 指定新的数据库文件')
-            return
-        ddl=(ROOT/'schema.sql').read_text(encoding='utf8').rstrip().removesuffix('COMMIT;')
+        lock = 'ieee.seed.' + db.execute('SELECT DATABASE()').fetchone()[0]
+        if not db.execute('SELECT GET_LOCK(%s,30)',(lock,)).fetchone()[0]:
+            raise RuntimeError('初始化超时')
         with db:
-            db.executescript(ddl+'\n'+(ROOT/'demo.sql').read_text(encoding='utf8'))
-            seed_workspace(db)
+            if not db.execute('SELECT 1 FROM 用户 LIMIT 1').fetchone():
+                db.run_script(SQL/'06_demo.sql')
+            if not db.execute('SELECT 1 FROM 账号 LIMIT 1').fetchone():
+                # Support importing 06_demo.sql before starting the application.
+                demo_users=db.execute("SELECT 编号,姓名 FROM 用户 ORDER BY 编号").fetchall()
+                names='林老师 陈晨 周宁 许舟 苏澄 梁悦 王凯 韩遥 徐然 高远 程知行 陆明'.split()
+                if demo_users!=list(enumerate(names,1)) or db.execute('SELECT 1 FROM 竞赛 LIMIT 1').fetchone():
+                    raise RuntimeError('数据库初始化不完整，请检查演示数据')
+                seed_workspace(db)
+
+
+def make_server(port,path=None):
+    server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
+    server.failed={}
+    server.lock=threading.Lock()
+    server.sessions={}
+    server.cookie=f'competition_{server.server_port}'
+    server.path=path
+    return server
 
 
 def serve():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--db',default=str(ROOT.parent/'studio.db'))
     parser.add_argument('--port',type=int,default=8766)
     parser.add_argument('--open',action='store_true')
     args=parser.parse_args()
-    with ThreadingHTTPServer(('127.0.0.1',args.port),Handler) as server:
-        prepare_database(args.db)
-        server.failed={}
-        server.lock=threading.Lock()
-        server.sessions={}
-        server.cookie=f'competition_{server.server_port}'
-        server.path=args.db
+    prepare_database()
+    try:
+        httpd=make_server(args.port)
+    except OSError as exc:
+        if args.open and exc.errno in (98,10048):
+            from urllib.request import urlopen
+            url=f'http://127.0.0.1:{args.port}/'
+            with urlopen(url,timeout=2) as response:
+                if response.read()!=(ROOT/'studio.html').read_bytes():
+                    raise exc
+            webbrowser.open(url)
+            return
+        raise
+    with httpd as server:
         url=f'http://127.0.0.1:{server.server_port}/'
         print(url,flush=True)
         if args.open:

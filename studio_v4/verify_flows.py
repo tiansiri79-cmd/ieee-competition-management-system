@@ -1,11 +1,24 @@
-"""端到端数据库回归。只在交付目录内创建独立的临时库。"""
-from contextlib import closing
+"""端到端数据库回归。仅在随机命名的 MySQL 测试库运行。"""
+from contextlib import closing, contextmanager
 from datetime import date,datetime
 from pathlib import Path
-import sqlite3
-from tempfile import TemporaryDirectory
+import sys
+import base64
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlencode
+import json
+import secrets
+import threading
+from http.cookiejar import CookieJar
+from urllib.request import build_opener, HTTPCookieProcessor, Request
+
+if __name__ == '__main__' and not __package__:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    __package__ = 'studio_v4'
+
+from .db import DatabaseError, SQL
 from .accounts import authenticate,change_password
-from .app import prepare_database
+from .app import prepare_database, make_server
 from .flows import apply,ACTIONS,EVENT_OPTIONS
 from .service import connect,detail,workspace,attachment,ROOT
 
@@ -16,15 +29,20 @@ VIEWS=set('参赛项目 作品版本 评审进度 学生参赛履历 届次统�
 def rejected(fn,*args,reason=None,**kwargs):
     try:
         fn(*args,**kwargs)
-    except (sqlite3.IntegrityError,ValueError) as err:
-        if reason and reason not in str(err):
+    except (DatabaseError,ValueError) as err:
+        codes={'UNIQUE':1062,'CHECK':3819,'FOREIGN KEY':1452}
+        if isinstance(err,DatabaseError) and err.args[0] not in (1062,3819,1452,1644):
+            raise
+        if reason in codes:
+            assert err.args[0]==codes[reason],err
+        elif reason and reason not in str(err):
             raise AssertionError(str(err)) from err
     else:
         raise AssertionError(f'应拒绝操作 {args}')
 
 
 def verify_dates(db):
-    today=date.today()
+    today=date.fromisoformat(db.execute('SELECT CURRENT_DATE()').fetchone()[0])
     projects=workspace(db,1)['projects']
     assert {p['报名'] for p in projects if p['开放']}=={1,6,8}
     assert len({p['截止时间'][:10] for p in projects})==9
@@ -42,33 +60,33 @@ def verify_dates(db):
 
         def times(sql):
             return [datetime.fromisoformat(r[0]) for r in db.execute(sql,(bid,))]
-        history=db.execute("SELECT 状态,datetime(变更时间,'localtime') FROM 状态历史 WHERE 报名=? ORDER BY 编号",(bid,))
+        history=db.execute("SELECT 状态,DATE_ADD(变更时间,INTERVAL 8 HOUR) FROM 状态历史 WHERE 报名=%s ORDER BY 编号",(bid,))
         timeline=[(state,datetime.fromisoformat(t)) for state,t in history]
         stamps=[t for _,t in timeline]
         assert stamps[-1].date()<today and all(a.date()<b.date() for a,b in zip(stamps,stamps[1:]))
         stages=dict(timeline)
         assert stages['草稿']<deadline
-        applications=times("SELECT datetime(办理时间,'localtime') FROM 申报历史 WHERE 报名=? ORDER BY 编号")
+        applications=times("SELECT DATE_ADD(办理时间,INTERVAL 8 HOUR) FROM 申报历史 WHERE 报名=%s ORDER BY 编号")
         assert applications==[stages[k] for k in ('待审核','已退回','备赛中') if k in stages]
         assert all(t<deadline for t in applications)
         if '备赛中' not in stages:
             continue
-        training,=times("""SELECT datetime(t.记录时间,'localtime') FROM 训练记录 t
-                            JOIN 备赛计划 j ON t.计划=j.编号 WHERE j.报名=?""")
-        due=date.fromisoformat(db.execute('SELECT 到期日 FROM 备赛计划 WHERE 报名=?',(bid,)).fetchone()[0])
+        training,=times("""SELECT DATE_ADD(t.记录时间,INTERVAL 8 HOUR) FROM 训练记录 t
+                            JOIN 备赛计划 j ON t.计划=j.编号 WHERE j.报名=%s""")
+        due=date.fromisoformat(db.execute('SELECT 到期日 FROM 备赛计划 WHERE 报名=%s',(bid,)).fetchone()[0])
         assert deadline<training and training.date()<min(today,due)
         if '已提交' not in stages:
             assert due>today
             continue
-        files=times("""SELECT datetime(m.提交时间,'localtime') FROM 提交材料 m
-                       JOIN 作品 w ON m.作品=w.编号 WHERE w.报名=? ORDER BY m.编号""")
+        files=times("""SELECT DATE_ADD(m.提交时间,INTERVAL 8 HOUR) FROM 提交材料 m
+                       JOIN 作品 w ON m.作品=w.编号 WHERE w.报名=%s ORDER BY m.编号""")
         assert files[0]==stages['已提交'] and files[0].date()==due
         assert all(a<b for a,b in zip(files,files[1:])) and files[-1].date()<today
         if '已评审' in stages:
             assert files[-1]<stages['已评审']
         if '已获奖' in stages:
-            claim,=times("""SELECT datetime(x.提交时间,'localtime') FROM 实践申请 x
-                            JOIN 奖项 a ON x.奖项=a.编号 WHERE a.报名=?""")
+            claim,=times("""SELECT DATE_ADD(x.提交时间,INTERVAL 8 HOUR) FROM 实践申请 x
+                            JOIN 奖项 a ON x.奖项=a.编号 WHERE a.报名=%s""")
             assert stages['已获奖']<claim and claim.date()<today
             if '已归档' in stages:
                 assert claim<stages['已归档']
@@ -82,13 +100,12 @@ def verify(db):
             db.execute(stmt,params)
     def do(uid,action,**kwargs):
         with db:
-            db.execute('BEGIN IMMEDIATE')
             return apply(db,uid,action,kwargs)
     def objects(kind):
-        return {r[0] for r in db.execute('SELECT name FROM sqlite_master WHERE type=?',(kind,))}
-    assert objects('table')==TABLES and len(TABLES)==28
-    assert objects('view')==VIEWS and len(VIEWS)==8
-    assert len(ACTIONS)==27 and one('PRAGMA user_version')==5
+        return {r[0] for r in db.execute('SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type=%s',(kind,))}
+    assert objects('BASE TABLE')==TABLES and len(TABLES)==28
+    assert objects('VIEW')==VIEWS and len(VIEWS)==8
+    assert len(ACTIONS)==27 and one('SELECT VERSION()').startswith('8.0.')
     nav=(ROOT/'studio.html').read_text(encoding='utf8').split('<nav>')[1].split('</nav>')[0]
     assert nav.count('<a ')==3 and all(f'href="{url}"' in nav for url in ('/','/events','/query'))
     counts={name:one(f'SELECT count(*) FROM {name}') for name in sorted(TABLES)}
@@ -117,9 +134,8 @@ def verify(db):
     do(1,'设置认定规则',级别=3,奖等='优胜奖',学分=1)
     print('02 PASS 三角色、登录、改密与权限')
 
-    assert one("SELECT sql FROM sqlite_master WHERE name='单队长'").find('WHERE')>0
-    rejected(sql,"INSERT INTO 成员 VALUES(8,2,'队长')",reason='UNIQUE')
-    print('03 PASS 单队长部分唯一索引')
+    rejected(sql,"INSERT INTO 成员(队伍,学生,角色) VALUES(8,2,'队长')",reason='UNIQUE')
+    print('03 PASS 单队长生成列唯一索引')
 
     year=one('SELECT 届次 FROM 赛项 WHERE 编号=1')
     do(1,'赛项配置',竞赛=1,届次=year,名称='第二赛道',最少人数=1,最多人数=4,限定班级='不限')
@@ -128,7 +144,7 @@ def verify(db):
     assert not one("SELECT count(*) FROM 队伍 WHERE 名称='重复队'") and one('SELECT count(*) FROM 成员')==18
     print('04 PASS 同届跨赛项冲突与建队回滚')
 
-    rejected(sql,"INSERT INTO 成员 VALUES(1,5,'队员')",reason='冻结')
+    rejected(sql,"INSERT INTO 成员(队伍,学生,角色) VALUES(1,5,'队员')",reason='冻结')
     rejected(sql,"DELETE FROM 成员 WHERE 队伍=1 AND 学生=4",reason='冻结')
     do(2,'撤回申报',报名=1)
     do(2,'管理队员',报名=1,操作='移除',学号='S1004')
@@ -170,7 +186,7 @@ def verify(db):
     print('08 PASS 导师回避与作品锁定')
 
     def score(uid,show):
-        task=one('SELECT 编号 FROM 专家任务 WHERE 报名=1 AND 教师=?',uid)
+        task=one('SELECT 编号 FROM 专家任务 WHERE 报名=1 AND 教师=%s',uid)
         vote=dict(任务=task,创新=100,技术=80,展示=show,意见='通过')
         rejected(do,3,'专家评分',**vote)
         do(uid,'专家评分',**vote)
@@ -199,14 +215,17 @@ def verify(db):
     with db:
         db.execute("INSERT INTO 实践申请(奖项,申请人,规则,成果标识) SELECT 编号,2,2,'test-low' FROM 奖项 WHERE 报名=1")
         case=one('SELECT max(编号) FROM 实践申请')
-        db.execute('INSERT INTO 实践分配 VALUES(?,2,100)',(case,))
-        db.execute('INSERT INTO 实践分配 VALUES(?,4,200)',(case,))
+        db.execute('INSERT INTO 实践分配 VALUES(%s,2,100)',(case,))
+        db.execute('INSERT INTO 实践分配 VALUES(%s,4,200)',(case,))
     rejected(do,1,'审核实践学分',报名=1,决定='通过',意见='总额错误',reason='分配总额')
     do(1,'审核实践学分',报名=1,决定='退回',意见='请重填')
     do(2,'申请实践学分',**claim)
     print('12 PASS 成员资格、分配总额、退回重填')
 
     approve=dict(决定='通过',意见='核实')
+    # The sample pending application on project 5 supplies a second key.
+    rejected(sql,"UPDATE 实践申请 SET 成果标识='sample01' WHERE 待审成果='ieee-005'",reason='UNIQUE')
+    rejected(sql,"UPDATE 实践申请 SET 奖项=(SELECT 编号 FROM 奖项 WHERE 报名=1) WHERE 待审成果='ieee-005'",reason='UNIQUE')
     do(1,'审核实践学分',报名=1,**approve)
     rejected(do,2,'申请实践学分',**claim)
     do(1,'完成归档',报名=1)
@@ -222,8 +241,23 @@ def verify(db):
     do(2,'申请实践学分',报名=2,成果标识=' SAMPLE01 ',分配={'2':4,'4':4})
     total="SELECT sum(核定学分) FROM 学分认定 WHERE 成果标识='sample01'"
     assert one(total)==6
+    current=one("SELECT 编号 FROM 实践申请 WHERE 待审成果='sample01'")
+    call="CALL sp_review_practice_credit(%s,%s,%s,%s)"
+    rejected(sql,call,current,2,'通过','越权',reason='审核人')
+    try:
+        with db:
+            db.execute(call,(current,1,'通过','回滚测试')).close()
+            assert one(total)==8
+            raise RuntimeError('rollback')
+    except RuntimeError as error:
+        assert str(error)=='rollback'
+    assert one(total)==6 and one("SELECT fn_student_effective_credits(2)")==3.25
+    rejected(sql,"UPDATE 实践申请 SET 状态='已认定',审核人=1 WHERE 编号=%s",current,reason='UNIQUE')
     do(1,'审核实践学分',报名=2,**approve)
     assert one(total)==8 and one("SELECT count(*) FROM 实践申请 WHERE 状态='已替代'")==1
+    rejected(sql,call,current,1,'退回','重复办理',reason='已审核')
+    assert one("SELECT fn_student_effective_credits(2)")==4
+    assert one("SELECT fn_student_effective_credits(99999)")==0
     print('13 PASS 成果去重、审批后取最高')
 
     rejected(sql,"INSERT INTO 经费(报名,用途,金额分) VALUES(2,'测试',0)",reason='CHECK')
@@ -259,7 +293,7 @@ def verify_catalog(db,path):
     print('19 PASS 五级认定规则、九项竞赛分类及参赛指引')
     for k,v in [('学科类别','其他'),('推免类别','IV类'),('官网链接','javascript:alert(1)'),('官网链接','data:text/html,x')]:
         with db:
-            rejected(db.execute,f'UPDATE 竞赛 SET {k}=? WHERE 编号=2',(v,),reason='CHECK')
+            rejected(db.execute,f'UPDATE 竞赛 SET {k}=%s WHERE 编号=2',(v,),reason='CHECK')
         rejected(change,1,**{k:v},reason=k)
     rejected(change,1,官网链接='https://',reason='官网链接')
     rejected(change,2,参赛指引='越权',reason='无权')
@@ -283,16 +317,129 @@ def verify_catalog(db,path):
     print('21 PASS 竞赛办编辑持久化，工作区与参赛项目视图同步')
 
 
+
+
+@contextmanager
+def fresh_schema(*, modular=False):
+    name='ieee_test_'+secrets.token_hex(8)
+    with closing(connect(test_admin=True)) as admin:
+        admin.execute(f'CREATE DATABASE {name} CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin')
+        try:
+            with closing(connect(name)) as db:
+                if modular:
+                    for script in sorted(SQL.glob('0[1-6]_*.sql')):
+                        db.run_script(script)
+                else:
+                    db.run_script(SQL/'schema_mysql80.sql')
+                    assert db.execute('SELECT COUNT(*) FROM 用户').fetchone()[0]==0
+            prepare_database(name)
+            yield name
+        finally:
+            admin.execute(f'DROP DATABASE {name}')
+
+
+def verify_integrity(db):
+    constraints=db.execute("""SELECT table_name,constraint_name,column_name,
+        referenced_table_name,referenced_column_name FROM information_schema.key_column_usage
+        WHERE table_schema=DATABASE() AND referenced_table_name IS NOT NULL""")
+    groups={}
+    for child,key,col,parent,ref in constraints:
+        groups.setdefault((child,key,parent),[]).append((col,ref))
+    assert len(groups)==39
+    for (child,_,parent),pairs in groups.items():
+        matches=' AND '.join(f'c.{col}=p.{ref}' for col,ref in pairs)
+        present=' AND '.join(f'c.{col} IS NOT NULL' for col,_ in pairs)
+        assert not db.execute(f"""SELECT 1 FROM {child} c WHERE {present}
+            AND NOT EXISTS (SELECT 1 FROM {parent} p WHERE {matches}) LIMIT 1""").fetchone()
+    assert all(row[3]=='OK' for row in db.execute('CHECK TABLE '+','.join(sorted(TABLES))))
+    print('18 PASS InnoDB 表检查和 39 条外键无孤立记录')
+
+
+def verify_mysql(db):
+    def one(sql):
+        return db.execute(sql).fetchone()[0]
+    assert one("SELECT COUNT(*) FROM information_schema.check_constraints WHERE constraint_schema=DATABASE()")==42
+    triggers=dict(db.execute("""SELECT trigger_name,action_statement FROM information_schema.triggers
+                                WHERE trigger_schema=DATABASE()"""))
+    assert len(triggers)==31
+    assert {name for name,body in triggers.items() if "SIGNAL SQLSTATE '45000'" not in body}=={'初始日志','变更日志','评审完成'}
+    assert sum(body.count("SIGNAL SQLSTATE '45000'") for body in triggers.values())==30
+    assert set(db.execute("""SELECT routine_type,routine_name FROM information_schema.routines
+        WHERE routine_schema=DATABASE()"""))=={('FUNCTION','fn_student_effective_credits'),('PROCEDURE','sp_review_practice_credit')}
+    modules=sorted(SQL.glob('0[1-5]_*.sql'))
+    assert (SQL/'schema_mysql80.sql').read_text('utf8')=='\n'.join(p.read_text('utf8') for p in modules)
+    print('22 PASS 42 CHECK、31 触发器、存储过程与函数、合并脚本一致')
+    indexes={r[0] for r in db.execute("SELECT DISTINCT index_name FROM information_schema.statistics WHERE table_schema=DATABASE()")}
+    assert set('单队长 在办申请 每项成果在办 每项成果一次 报名作品 指导查询 成员查询 历史查询 申报时间线 教师待审 赛项项目 竞赛分类 届次截止'.split())<=indexes
+    assert one("""SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE()
+        AND extra='VIRTUAL GENERATED' AND column_key='UNI'""")==4
+    for index,query in [('竞赛分类',"SELECT 编号 FROM 竞赛 WHERE 学科类别='数学建模' AND 推免类别='I类'"),
+                        ('届次截止',"SELECT 截止时间 FROM 竞赛届次 WHERE 截止时间>=NOW()")]:
+        plan=db.execute('EXPLAIN '+query).fetchone()
+        assert plan['key']==index,plan
+    print('23 PASS 四项条件唯一约束、13 项索引及两个业务索引 EXPLAIN')
+    assert workspace(db,2)['effectiveCredits']==4
+    print('24 PASS 存储过程权限、回滚、替代与函数累计学分')
+
+
+def verify_http(path):
+    client=build_opener(HTTPCookieProcessor(CookieJar()))
+    with make_server(0,path) as server:
+        def request(route,body=None,binary=False):
+            payload=json.dumps(body).encode() if body is not None else None
+            req=Request(f'http://127.0.0.1:{server.server_port}'+route,payload,{'Content-Type':'application/json'})
+            with client.open(req,timeout=15) as response:
+                data=response.read()
+                return data if binary else json.loads(data)
+        worker=threading.Thread(target=server.serve_forever,daemon=True)
+        worker.start()
+        try:
+            assert request('/session',dict(login='s1002',password='Demo@2026'))=='登录成功'
+            w=request('/workspace')
+            assert w['uid']==2 and w['effectiveCredits']==4
+            note='比赛心得 🏆 中文'
+            assert request('/action',dict(uid=2,action='发布经验',data=dict(报名=1,心得=note)))=='已保存'
+            assert any(r['心得']==note for r in request('/workspace')['experience'])
+            print('25 PASS HTTP 登录、工作区、业务提交和 utf8mb4')
+            files=request('/detail?id=1')['files']
+            item=next(r for r in files if r['分类']=='作品')
+            assert request('/file?'+urlencode(dict(table='提交材料',id=item['编号'])),binary=True)==b'work'
+            raw=bytes(range(256))*1024
+            data=dict(报名=9,名称='上传测试',说明='二进制',来源说明='原创',
+                      附件=['样本.bin',base64.b64encode(raw).decode()])
+            request('/action',dict(uid=2,action='提交作品',data=data))
+            files=request('/detail?id=9')['files']
+            fid=next(r['编号'] for r in files if r['文件名']=='样本.bin')
+            assert request('/file?'+urlencode(dict(table='提交材料',id=fid)),binary=True)==raw
+            print('26 PASS HTTP 附件上传、下载和字节校验')
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def concurrent_review(path):
+    barrier=threading.Barrier(2,timeout=10)
+    def review(_):
+        with closing(connect(path)) as db:
+            case=db.execute("SELECT 编号 FROM 实践申请 WHERE 待审成果='ieee-005'").fetchone()[0]
+            barrier.wait()
+            try:
+                with db:
+                    db.execute("CALL sp_review_practice_credit(%s,1,'通过','并发审核')",(case,)).close()
+            except DatabaseError as err:
+                assert err.args[0]==1644 and '已审核' in str(err)
+                return False
+            return True
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sum(pool.map(review,range(2)))==1
+    print('27 PASS 并发审核只有一次生效')
+
+
 def main():
     if not __debug__:
         raise RuntimeError('验证时请关闭 Python 优化选项')
-    with TemporaryDirectory(dir=ROOT.parent) as folder:
-        path=Path(folder)/'trial.db'
-        catalog=Path(folder)/'catalog.db'
-        prepare_database(path)
+    with fresh_schema() as path:
         with closing(connect(path)) as db:
-            with closing(connect(catalog)) as snapshot:
-                db.backup(snapshot)
             verify(db)
         prepare_database(path)
         with closing(connect(path)) as db:
@@ -309,9 +456,14 @@ def main():
             fid=detail(db,1,3)['files'][0]['编号']
             rejected(attachment,db,12,'提交材料',fid)
             print('17 PASS 重开持久化、项目及附件隔离、匿名盲评')
-            assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-            assert not db.execute('PRAGMA foreign_key_check').fetchall()
-            print('18 PASS integrity_check=ok，foreign_key_check=[]')
-        with closing(connect(catalog)) as db:
-            verify_catalog(db,catalog)
-    print('21/21 PASS')
+            verify_integrity(db)
+            verify_mysql(db)
+        verify_http(path)
+    with fresh_schema(modular=True) as catalog, closing(connect(catalog)) as db:
+        verify_catalog(db,catalog)
+        concurrent_review(catalog)
+    print('27/27 PASS')
+
+
+if __name__=='__main__':
+    main()
