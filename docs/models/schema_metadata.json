@@ -1,0 +1,3232 @@
+{
+  "tables": [
+    {
+      "table_name": "专家任务",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "作品",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "备赛计划",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "奖项",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "学生",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践分配",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践申请",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "差旅",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "成员",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "报名",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "指导指派",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "提交材料",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "教师",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "状态历史",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "用户",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "申报历史",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛届次",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛级别",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "经费",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "经验",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "认定规则",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "训练记录",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "证书",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "评审",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "账号",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "赛项",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "队伍",
+      "engine": "InnoDB",
+      "table_collation": "utf8mb4_0900_bin"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "专家任务",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "专家任务",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "专家任务",
+      "ordinal_position": 3,
+      "column_name": "教师",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "专家任务",
+      "ordinal_position": 4,
+      "column_name": "作品",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "作品",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "作品",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "作品",
+      "ordinal_position": 3,
+      "column_name": "名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "作品",
+      "ordinal_position": 4,
+      "column_name": "说明",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "备赛计划",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "备赛计划",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "备赛计划",
+      "ordinal_position": 3,
+      "column_name": "到期日",
+      "column_type": "date",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "备赛计划",
+      "ordinal_position": 4,
+      "column_name": "状态",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": "进行中",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "备赛计划",
+      "ordinal_position": 5,
+      "column_name": "目标",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "奖项",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "奖项",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "奖项",
+      "ordinal_position": 3,
+      "column_name": "奖等",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "学生",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "学生",
+      "ordinal_position": 2,
+      "column_name": "学号",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_as_ci"
+    },
+    {
+      "table_name": "学生",
+      "ordinal_position": 3,
+      "column_name": "班级",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践分配",
+      "ordinal_position": 1,
+      "column_name": "申请",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践分配",
+      "ordinal_position": 2,
+      "column_name": "学生",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践分配",
+      "ordinal_position": 3,
+      "column_name": "百分值",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 2,
+      "column_name": "奖项",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 3,
+      "column_name": "申请人",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 4,
+      "column_name": "规则",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 5,
+      "column_name": "成果标识",
+      "column_type": "varchar(80)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 6,
+      "column_name": "状态",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": "待审核",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 7,
+      "column_name": "审核人",
+      "column_type": "int",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 8,
+      "column_name": "意见",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 9,
+      "column_name": "提交时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": "utc_timestamp()",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 10,
+      "column_name": "在办奖项",
+      "column_type": "int",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "VIRTUAL GENERATED",
+      "generation_expression": "(case when (`ç¶æ` <> _utf8mb4\\'å·²éå\\') then `å¥é¡¹` end)",
+      "collation_name": null
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 11,
+      "column_name": "待审成果",
+      "column_type": "varchar(80)",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "VIRTUAL GENERATED",
+      "generation_expression": "(case when (`ç¶æ` = _utf8mb4\\'å¾å®¡æ ¸\\') then `æææ è¯` end)",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "实践申请",
+      "ordinal_position": 12,
+      "column_name": "认定成果",
+      "column_type": "varchar(80)",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "VIRTUAL GENERATED",
+      "generation_expression": "(case when (`ç¶æ` = _utf8mb4\\'å·²è®¤å®\\') then `æææ è¯` end)",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 3,
+      "column_name": "经费",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 4,
+      "column_name": "出发地",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 5,
+      "column_name": "目的地",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "差旅",
+      "ordinal_position": 6,
+      "column_name": "事由",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "成员",
+      "ordinal_position": 1,
+      "column_name": "队伍",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "成员",
+      "ordinal_position": 2,
+      "column_name": "学生",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "成员",
+      "ordinal_position": 3,
+      "column_name": "角色",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "成员",
+      "ordinal_position": 4,
+      "column_name": "队长队伍",
+      "column_type": "int",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "VIRTUAL GENERATED",
+      "generation_expression": "(case when (`è§è²` = _utf8mb4\\'éé¿\\') then `éä¼` end)",
+      "collation_name": null
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 2,
+      "column_name": "队伍",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 3,
+      "column_name": "赛项",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 4,
+      "column_name": "状态",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": "草稿",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 5,
+      "column_name": "项目名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 6,
+      "column_name": "简介",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "报名",
+      "ordinal_position": 7,
+      "column_name": "主导师",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "指导指派",
+      "ordinal_position": 1,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "指导指派",
+      "ordinal_position": 2,
+      "column_name": "教师",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 2,
+      "column_name": "作品",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 3,
+      "column_name": "分类",
+      "column_type": "varchar(32)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 4,
+      "column_name": "来源说明",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 5,
+      "column_name": "文件名",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 6,
+      "column_name": "文件",
+      "column_type": "mediumblob",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "提交材料",
+      "ordinal_position": 7,
+      "column_name": "提交时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": "utc_timestamp()",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "教师",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "教师",
+      "ordinal_position": 2,
+      "column_name": "工号",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "教师",
+      "ordinal_position": 3,
+      "column_name": "院系",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "状态历史",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "状态历史",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "状态历史",
+      "ordinal_position": 3,
+      "column_name": "状态",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "状态历史",
+      "ordinal_position": 4,
+      "column_name": "变更时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": "utc_timestamp()",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "用户",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "用户",
+      "ordinal_position": 2,
+      "column_name": "姓名",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "用户",
+      "ordinal_position": 3,
+      "column_name": "身份",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 3,
+      "column_name": "操作者",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 4,
+      "column_name": "动作",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 5,
+      "column_name": "意见",
+      "column_type": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "申报历史",
+      "ordinal_position": 6,
+      "column_name": "办理时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": "utc_timestamp()",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 2,
+      "column_name": "名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 3,
+      "column_name": "级别",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 4,
+      "column_name": "学科类别",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 5,
+      "column_name": "推免类别",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 6,
+      "column_name": "推免说明",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "_utf8mb4\\'\\'",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 7,
+      "column_name": "主办单位",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": "",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 8,
+      "column_name": "参赛对象要求",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "_utf8mb4\\'\\'",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 9,
+      "column_name": "竞赛简介",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "_utf8mb4\\'\\'",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 10,
+      "column_name": "官网链接",
+      "column_type": "varchar(2048)",
+      "is_nullable": "NO",
+      "column_default": "",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛",
+      "ordinal_position": 11,
+      "column_name": "参赛指引",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": "_utf8mb4\\'\\'",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛届次",
+      "ordinal_position": 1,
+      "column_name": "竞赛",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛届次",
+      "ordinal_position": 2,
+      "column_name": "届次",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "竞赛届次",
+      "ordinal_position": 3,
+      "column_name": "截止时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛级别",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "竞赛级别",
+      "ordinal_position": 2,
+      "column_name": "名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "经费",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经费",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经费",
+      "ordinal_position": 3,
+      "column_name": "用途",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "经费",
+      "ordinal_position": 4,
+      "column_name": "金额分",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经验",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经验",
+      "ordinal_position": 2,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经验",
+      "ordinal_position": 3,
+      "column_name": "作者",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "经验",
+      "ordinal_position": 4,
+      "column_name": "心得",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "认定规则",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "认定规则",
+      "ordinal_position": 2,
+      "column_name": "级别",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "认定规则",
+      "ordinal_position": 3,
+      "column_name": "奖等",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "认定规则",
+      "ordinal_position": 4,
+      "column_name": "学分",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "训练记录",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "训练记录",
+      "ordinal_position": 2,
+      "column_name": "记录人",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "训练记录",
+      "ordinal_position": 3,
+      "column_name": "计划",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "训练记录",
+      "ordinal_position": 4,
+      "column_name": "内容",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "训练记录",
+      "ordinal_position": 5,
+      "column_name": "记录时间",
+      "column_type": "datetime",
+      "is_nullable": "NO",
+      "column_default": "utc_timestamp()",
+      "extra": "DEFAULT_GENERATED",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "证书",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "证书",
+      "ordinal_position": 2,
+      "column_name": "奖项",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "证书",
+      "ordinal_position": 3,
+      "column_name": "证书号",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "证书",
+      "ordinal_position": 4,
+      "column_name": "文件名",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "证书",
+      "ordinal_position": 5,
+      "column_name": "文件",
+      "column_type": "mediumblob",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 2,
+      "column_name": "任务",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 3,
+      "column_name": "报名",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 4,
+      "column_name": "作品",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 5,
+      "column_name": "创新",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 6,
+      "column_name": "技术",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 7,
+      "column_name": "展示",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 8,
+      "column_name": "意见",
+      "column_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "评审",
+      "ordinal_position": 9,
+      "column_name": "得分",
+      "column_type": "int",
+      "is_nullable": "YES",
+      "column_default": null,
+      "extra": "STORED GENERATED",
+      "generation_expression": "(((((`åæ°` * 4) + (`ææ¯` * 4)) + (`å±ç¤º` * 2)) + 5) DIV 10)",
+      "collation_name": null
+    },
+    {
+      "table_name": "账号",
+      "ordinal_position": 1,
+      "column_name": "用户",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "账号",
+      "ordinal_position": 2,
+      "column_name": "登录名",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_as_ci"
+    },
+    {
+      "table_name": "账号",
+      "ordinal_position": 3,
+      "column_name": "盐",
+      "column_type": "binary(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "账号",
+      "ordinal_position": 4,
+      "column_name": "摘要",
+      "column_type": "binary(32)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "账号",
+      "ordinal_position": 5,
+      "column_name": "岗位",
+      "column_type": "varchar(16)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 2,
+      "column_name": "竞赛",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 3,
+      "column_name": "届次",
+      "column_type": "varchar(64)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 4,
+      "column_name": "名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 5,
+      "column_name": "最少人数",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 6,
+      "column_name": "最多人数",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": "5",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "赛项",
+      "ordinal_position": 7,
+      "column_name": "限定班级",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": "不限",
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    },
+    {
+      "table_name": "队伍",
+      "ordinal_position": 1,
+      "column_name": "编号",
+      "column_type": "int",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "auto_increment",
+      "generation_expression": "",
+      "collation_name": null
+    },
+    {
+      "table_name": "队伍",
+      "ordinal_position": 2,
+      "column_name": "名称",
+      "column_type": "varchar(255)",
+      "is_nullable": "NO",
+      "column_default": null,
+      "extra": "",
+      "generation_expression": "",
+      "collation_name": "utf8mb4_0900_bin"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "table_name": "专家任务",
+      "constraint_name": "专家任务_ibfk_1",
+      "referenced_table_name": "作品",
+      "child_columns": "报名,作品",
+      "parent_columns": "报名,编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "专家任务",
+      "constraint_name": "专家任务_ibfk_2",
+      "referenced_table_name": "教师",
+      "child_columns": "教师",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "专家任务",
+      "constraint_name": "专家任务_ibfk_3",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "作品",
+      "constraint_name": "作品_ibfk_1",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "备赛计划",
+      "constraint_name": "备赛计划_ibfk_1",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "奖项",
+      "constraint_name": "奖项_ibfk_1",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "学生",
+      "constraint_name": "学生_ibfk_1",
+      "referenced_table_name": "用户",
+      "child_columns": "编号",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践分配",
+      "constraint_name": "实践分配_ibfk_1",
+      "referenced_table_name": "学生",
+      "child_columns": "学生",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践分配",
+      "constraint_name": "实践分配_ibfk_2",
+      "referenced_table_name": "实践申请",
+      "child_columns": "申请",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践申请",
+      "constraint_name": "实践申请_ibfk_1",
+      "referenced_table_name": "用户",
+      "child_columns": "审核人",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践申请",
+      "constraint_name": "实践申请_ibfk_2",
+      "referenced_table_name": "认定规则",
+      "child_columns": "规则",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践申请",
+      "constraint_name": "实践申请_ibfk_3",
+      "referenced_table_name": "学生",
+      "child_columns": "申请人",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "实践申请",
+      "constraint_name": "实践申请_ibfk_4",
+      "referenced_table_name": "奖项",
+      "child_columns": "奖项",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "差旅",
+      "constraint_name": "差旅_ibfk_1",
+      "referenced_table_name": "经费",
+      "child_columns": "报名,经费",
+      "parent_columns": "报名,编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "成员",
+      "constraint_name": "成员_ibfk_1",
+      "referenced_table_name": "学生",
+      "child_columns": "学生",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "成员",
+      "constraint_name": "成员_ibfk_2",
+      "referenced_table_name": "队伍",
+      "child_columns": "队伍",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "报名",
+      "constraint_name": "报名_ibfk_1",
+      "referenced_table_name": "教师",
+      "child_columns": "主导师",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "报名",
+      "constraint_name": "报名_ibfk_2",
+      "referenced_table_name": "赛项",
+      "child_columns": "赛项",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "报名",
+      "constraint_name": "报名_ibfk_3",
+      "referenced_table_name": "队伍",
+      "child_columns": "队伍",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "指导指派",
+      "constraint_name": "指导指派_ibfk_1",
+      "referenced_table_name": "教师",
+      "child_columns": "教师",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "指导指派",
+      "constraint_name": "指导指派_ibfk_2",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "提交材料",
+      "constraint_name": "提交材料_ibfk_1",
+      "referenced_table_name": "作品",
+      "child_columns": "作品",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "教师",
+      "constraint_name": "教师_ibfk_1",
+      "referenced_table_name": "用户",
+      "child_columns": "编号",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "状态历史",
+      "constraint_name": "状态历史_ibfk_1",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "申报历史",
+      "constraint_name": "申报历史_ibfk_1",
+      "referenced_table_name": "用户",
+      "child_columns": "操作者",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "申报历史",
+      "constraint_name": "申报历史_ibfk_2",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "竞赛",
+      "constraint_name": "竞赛_ibfk_1",
+      "referenced_table_name": "竞赛级别",
+      "child_columns": "级别",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "竞赛届次",
+      "constraint_name": "竞赛届次_ibfk_1",
+      "referenced_table_name": "竞赛",
+      "child_columns": "竞赛",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "经费",
+      "constraint_name": "经费_ibfk_1",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "经验",
+      "constraint_name": "经验_ibfk_1",
+      "referenced_table_name": "学生",
+      "child_columns": "作者",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "经验",
+      "constraint_name": "经验_ibfk_2",
+      "referenced_table_name": "报名",
+      "child_columns": "报名",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "认定规则",
+      "constraint_name": "认定规则_ibfk_1",
+      "referenced_table_name": "竞赛级别",
+      "child_columns": "级别",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "训练记录",
+      "constraint_name": "训练记录_ibfk_1",
+      "referenced_table_name": "备赛计划",
+      "child_columns": "计划",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "训练记录",
+      "constraint_name": "训练记录_ibfk_2",
+      "referenced_table_name": "学生",
+      "child_columns": "记录人",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "证书",
+      "constraint_name": "证书_ibfk_1",
+      "referenced_table_name": "奖项",
+      "child_columns": "奖项",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "评审",
+      "constraint_name": "评审_ibfk_1",
+      "referenced_table_name": "作品",
+      "child_columns": "报名,作品",
+      "parent_columns": "报名,编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "评审",
+      "constraint_name": "评审_ibfk_2",
+      "referenced_table_name": "专家任务",
+      "child_columns": "任务,报名,作品",
+      "parent_columns": "编号,报名,作品",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "账号",
+      "constraint_name": "账号_ibfk_1",
+      "referenced_table_name": "用户",
+      "child_columns": "用户",
+      "parent_columns": "编号",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    },
+    {
+      "table_name": "赛项",
+      "constraint_name": "赛项_ibfk_1",
+      "referenced_table_name": "竞赛届次",
+      "child_columns": "竞赛,届次",
+      "parent_columns": "竞赛,届次",
+      "update_rule": "NO ACTION",
+      "delete_rule": "NO ACTION"
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "专家任务",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "专家任务",
+      "index_name": "报名",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,教师",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "专家任务",
+      "index_name": "报名_2",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,作品",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "专家任务",
+      "index_name": "教师",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "教师",
+      "ordering": "A"
+    },
+    {
+      "table_name": "专家任务",
+      "index_name": "编号",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号,报名,作品",
+      "ordering": "A,A,A"
+    },
+    {
+      "table_name": "作品",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "作品",
+      "index_name": "报名作品",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,编号",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "备赛计划",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "备赛计划",
+      "index_name": "报名",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名",
+      "ordering": "A"
+    },
+    {
+      "table_name": "奖项",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "奖项",
+      "index_name": "报名",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名",
+      "ordering": "A"
+    },
+    {
+      "table_name": "学生",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "学生",
+      "index_name": "学号",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "学号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践分配",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "申请,学生",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "实践分配",
+      "index_name": "学生",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "学生",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "在办申请",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "在办奖项",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "奖项",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "奖项",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "审核人",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "审核人",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "每项成果一次",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "认定成果",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "每项成果在办",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "待审成果",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "申请人",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "申请人",
+      "ordering": "A"
+    },
+    {
+      "table_name": "实践申请",
+      "index_name": "规则",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "规则",
+      "ordering": "A"
+    },
+    {
+      "table_name": "差旅",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "差旅",
+      "index_name": "报名",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,经费",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "成员",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "队伍,学生",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "成员",
+      "index_name": "单队长",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "队长队伍",
+      "ordering": "A"
+    },
+    {
+      "table_name": "成员",
+      "index_name": "成员查询",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "学生,队伍",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "报名",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "报名",
+      "index_name": "教师待审",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "主导师,状态",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "报名",
+      "index_name": "赛项项目",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "赛项,状态",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "报名",
+      "index_name": "队伍",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "队伍",
+      "ordering": "A"
+    },
+    {
+      "table_name": "指导指派",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,教师",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "指导指派",
+      "index_name": "指导查询",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "教师,报名",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "提交材料",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "提交材料",
+      "index_name": "作品",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "作品,分类",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "教师",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "教师",
+      "index_name": "工号",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "工号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "状态历史",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "状态历史",
+      "index_name": "历史查询",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,编号",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "用户",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "申报历史",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "申报历史",
+      "index_name": "操作者",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "操作者",
+      "ordering": "A"
+    },
+    {
+      "table_name": "申报历史",
+      "index_name": "申报时间线",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,编号",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "竞赛",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "竞赛",
+      "index_name": "名称",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "名称",
+      "ordering": "A"
+    },
+    {
+      "table_name": "竞赛",
+      "index_name": "竞赛分类",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "学科类别,推免类别",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "竞赛",
+      "index_name": "级别",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "级别",
+      "ordering": "A"
+    },
+    {
+      "table_name": "竞赛届次",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "竞赛,届次",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "竞赛届次",
+      "index_name": "届次截止",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "截止时间",
+      "ordering": "A"
+    },
+    {
+      "table_name": "竞赛级别",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "竞赛级别",
+      "index_name": "名称",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "名称",
+      "ordering": "A"
+    },
+    {
+      "table_name": "经费",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "经费",
+      "index_name": "报名",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,编号",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "经验",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "经验",
+      "index_name": "作者",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "作者",
+      "ordering": "A"
+    },
+    {
+      "table_name": "经验",
+      "index_name": "报名",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名",
+      "ordering": "A"
+    },
+    {
+      "table_name": "认定规则",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "认定规则",
+      "index_name": "级别",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "级别,奖等",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "训练记录",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "训练记录",
+      "index_name": "计划",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "计划",
+      "ordering": "A"
+    },
+    {
+      "table_name": "训练记录",
+      "index_name": "记录人",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "记录人",
+      "ordering": "A"
+    },
+    {
+      "table_name": "证书",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "证书",
+      "index_name": "奖项",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "奖项",
+      "ordering": "A"
+    },
+    {
+      "table_name": "证书",
+      "index_name": "证书号",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "证书号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "评审",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "评审",
+      "index_name": "任务",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "任务",
+      "ordering": "A"
+    },
+    {
+      "table_name": "评审",
+      "index_name": "任务_2",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "任务,报名,作品",
+      "ordering": "A,A,A"
+    },
+    {
+      "table_name": "评审",
+      "index_name": "报名",
+      "non_unique": 1,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "报名,作品",
+      "ordering": "A,A"
+    },
+    {
+      "table_name": "账号",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "用户",
+      "ordering": "A"
+    },
+    {
+      "table_name": "账号",
+      "index_name": "登录名",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "登录名",
+      "ordering": "A"
+    },
+    {
+      "table_name": "赛项",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "赛项",
+      "index_name": "竞赛",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "竞赛,届次,名称",
+      "ordering": "A,A,A"
+    },
+    {
+      "table_name": "队伍",
+      "index_name": "PRIMARY",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "编号",
+      "ordering": "A"
+    },
+    {
+      "table_name": "队伍",
+      "index_name": "名称",
+      "non_unique": 0,
+      "index_type": "BTREE",
+      "is_visible": "YES",
+      "fields": "名称",
+      "ordering": "A"
+    }
+  ],
+  "checks": [
+    {
+      "constraint_name": "作品_chk_1",
+      "check_clause": "(char_length(trim(`åç§°`)) > 0)"
+    },
+    {
+      "constraint_name": "作品_chk_2",
+      "check_clause": "(char_length(trim(`è¯´æ`)) > 0)"
+    },
+    {
+      "constraint_name": "备赛计划_chk_1",
+      "check_clause": "((`å°ææ¥` is null) or (`å°ææ¥` >= _utf8mb4\\'1000-01-01\\'))"
+    },
+    {
+      "constraint_name": "备赛计划_chk_2",
+      "check_clause": "(`ç¶æ` in (_utf8mb4\\'è¿è¡ä¸­\\',_utf8mb4\\'å·²å®æ\\'))"
+    },
+    {
+      "constraint_name": "备赛计划_chk_3",
+      "check_clause": "(char_length(trim(`ç®æ `)) > 0)"
+    },
+    {
+      "constraint_name": "奖项_chk_1",
+      "check_clause": "(char_length(trim(`å¥ç­`)) > 0)"
+    },
+    {
+      "constraint_name": "学生_chk_1",
+      "check_clause": "(char_length(trim(`ç­çº§`)) > 0)"
+    },
+    {
+      "constraint_name": "实践分配_chk_1",
+      "check_clause": "(`ç¾åå¼` >= 0)"
+    },
+    {
+      "constraint_name": "实践申请_chk_1",
+      "check_clause": "(char_length(`æææ è¯`) between 2 and 80)"
+    },
+    {
+      "constraint_name": "实践申请_chk_2",
+      "check_clause": "(`ç¶æ` in (_utf8mb4\\'å¾å®¡æ ¸\\',_utf8mb4\\'å·²éå\\',_utf8mb4\\'å·²è®¤å®\\',_utf8mb4\\'å·²æ¿ä»£\\'))"
+    },
+    {
+      "constraint_name": "差旅_chk_1",
+      "check_clause": "(char_length(trim(`åºåå°`)) > 0)"
+    },
+    {
+      "constraint_name": "差旅_chk_2",
+      "check_clause": "(char_length(trim(`ç®çå°`)) > 0)"
+    },
+    {
+      "constraint_name": "差旅_chk_3",
+      "check_clause": "(char_length(trim(`äºç±`)) > 0)"
+    },
+    {
+      "constraint_name": "成员_chk_1",
+      "check_clause": "(`è§è²` in (_utf8mb4\\'éé¿\\',_utf8mb4\\'éå\\'))"
+    },
+    {
+      "constraint_name": "报名_chk_1",
+      "check_clause": "(char_length(trim(`é¡¹ç®åç§°`)) > 0)"
+    },
+    {
+      "constraint_name": "报名_chk_2",
+      "check_clause": "(char_length(trim(`ç®ä»`)) > 0)"
+    },
+    {
+      "constraint_name": "提交材料_chk_1",
+      "check_clause": "(`åç±»` in (_utf8mb4\\'ä½å\\',_utf8mb4\\'åèµæ¥å\\',_utf8mb4\\'ç­è¾©ææ\\'))"
+    },
+    {
+      "constraint_name": "提交材料_chk_2",
+      "check_clause": "(char_length(trim(`æä»¶å`)) > 0)"
+    },
+    {
+      "constraint_name": "教师_chk_1",
+      "check_clause": "(char_length(trim(`é¢ç³»`)) > 0)"
+    },
+    {
+      "constraint_name": "状态历史_chk_1",
+      "check_clause": "(char_length(trim(`ç¶æ`)) > 0)"
+    },
+    {
+      "constraint_name": "用户_chk_1",
+      "check_clause": "(char_length(trim(`å§å`)) > 0)"
+    },
+    {
+      "constraint_name": "用户_chk_2",
+      "check_clause": "(`èº«ä»½` in (_utf8mb4\\'ç«èµå\\',_utf8mb4\\'å­¦ç\\',_utf8mb4\\'æå¯¼æå¸\\'))"
+    },
+    {
+      "constraint_name": "申报历史_chk_1",
+      "check_clause": "(`å¨ä½` in (_utf8mb4\\'æäº¤\\',_utf8mb4\\'éå\\',_utf8mb4\\'éè¿\\',_utf8mb4\\'æ¤å\\'))"
+    },
+    {
+      "constraint_name": "申报历史_chk_2",
+      "check_clause": "((`å¨ä½` <> _utf8mb4\\'éå\\') or ((`æè§` is not null) and (char_length(trim(`æè§`)) > 0)))"
+    },
+    {
+      "constraint_name": "竞赛_chk_1",
+      "check_clause": "(`å­¦ç§ç±»å«` in (_utf8mb4\\'äººå·¥æºè½ä¸å¤§æ°æ®\\',_utf8mb4\\'çµå­ä¸åµå¥å¼\\',_utf8mb4\\'è½¯ä»¶ä¸ç¨åºè®¾è®¡\\',_utf8mb4\\'æ°å­¦å»ºæ¨¡\\',_utf8mb4\\'ç½ç»ä¸ä¿¡æ¯å®å¨\\',_utf8mb4\\'æºè½æºå¨äººä¸æ§å¶\\',_utf8mb4\\'åæ°åä¸ä¸å·¥ç¨ç»¼å\\'))"
+    },
+    {
+      "constraint_name": "竞赛_chk_2",
+      "check_clause": "(`æ¨åç±»å«` in (_utf8mb4\\'Iç±»\\',_utf8mb4\\'IIç±»\\',_utf8mb4\\'IIIç±»\\',_utf8mb4\\'æªçº³å¥æ¨å\\'))"
+    },
+    {
+      "constraint_name": "竞赛_chk_3",
+      "check_clause": "((`å®ç½é¾æ¥` = _utf8mb4\\'\\') or (`å®ç½é¾æ¥` like _utf8mb4\\'https://%\\') or (`å®ç½é¾æ¥` like _utf8mb4\\'http://%\\'))"
+    },
+    {
+      "constraint_name": "竞赛届次_chk_1",
+      "check_clause": "(char_length(trim(`å±æ¬¡`)) > 0)"
+    },
+    {
+      "constraint_name": "竞赛届次_chk_2",
+      "check_clause": "(`æªæ­¢æ¶é´` >= _utf8mb4\\'1000-01-01\\')"
+    },
+    {
+      "constraint_name": "经费_chk_1",
+      "check_clause": "(char_length(trim(`ç¨é`)) > 0)"
+    },
+    {
+      "constraint_name": "经费_chk_2",
+      "check_clause": "(`éé¢å` > 0)"
+    },
+    {
+      "constraint_name": "经验_chk_1",
+      "check_clause": "(char_length(trim(`å¿å¾`)) > 0)"
+    },
+    {
+      "constraint_name": "认定规则_chk_1",
+      "check_clause": "(char_length(trim(`å¥ç­`)) > 0)"
+    },
+    {
+      "constraint_name": "认定规则_chk_2",
+      "check_clause": "(`å­¦å` > 0)"
+    },
+    {
+      "constraint_name": "训练记录_chk_1",
+      "check_clause": "(char_length(trim(`åå®¹`)) > 0)"
+    },
+    {
+      "constraint_name": "证书_chk_1",
+      "check_clause": "(char_length(trim(`æä»¶å`)) > 0)"
+    },
+    {
+      "constraint_name": "评审_chk_1",
+      "check_clause": "(`åæ°` between 0 and 100)"
+    },
+    {
+      "constraint_name": "评审_chk_2",
+      "check_clause": "(`ææ¯` between 0 and 100)"
+    },
+    {
+      "constraint_name": "评审_chk_3",
+      "check_clause": "(`å±ç¤º` between 0 and 100)"
+    },
+    {
+      "constraint_name": "评审_chk_4",
+      "check_clause": "(char_length(trim(`æè§`)) > 0)"
+    },
+    {
+      "constraint_name": "账号_chk_1",
+      "check_clause": "(`å²ä½` in (_utf8mb4\\'ç«èµå\\',_utf8mb4\\'å­¦ç\\',_utf8mb4\\'æå¯¼æå¸\\'))"
+    },
+    {
+      "constraint_name": "赛项_chk_1",
+      "check_clause": "((`æå°äººæ°` >= 1) and (`æå¤äººæ°` between `æå°äººæ°` and 999))"
+    }
+  ],
+  "views": [
+    {
+      "table_name": "作品版本",
+      "view_definition": "select `作品`.`报名` AS `报名`,`作品`.`编号` AS `作品`,row_number() OVER (PARTITION BY `作品`.`报名` ORDER BY `作品`.`编号` )  AS `版本`,`作品`.`名称` AS `名称`,`作品`.`说明` AS `说明` from `作品`",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "冻结名单",
+      "view_definition": "select `p`.`队伍` AS `队伍` from (`参赛项目` `p` join `竞赛届次` `d` on(((`p`.`竞赛` = `d`.`竞赛`) and (`p`.`届次` = `d`.`届次`)))) where ((`p`.`审核状态` not in ('草稿','已退回')) or (`d`.`截止时间` < now()))",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "参赛项目",
+      "view_definition": "select `b`.`编号` AS `报名`,`b`.`项目名称` AS `项目名称`,`b`.`简介` AS `简介`,`b`.`状态` AS `状态`,`b`.`队伍` AS `队伍`,`t`.`名称` AS `队名`,`b`.`赛项` AS `赛项`,`e`.`名称` AS `赛项名称`,`e`.`竞赛` AS `竞赛`,`c`.`名称` AS `竞赛名称`,`c`.`级别` AS `级别`,`l`.`名称` AS `级别名称`,`c`.`学科类别` AS `学科类别`,`c`.`推免类别` AS `推免类别`,`c`.`官网链接` AS `官网链接`,`c`.`主办单位` AS `主办单位`,`c`.`推免说明` AS `推免说明`,`c`.`参赛对象要求` AS `参赛对象要求`,`c`.`竞赛简介` AS `竞赛简介`,`c`.`参赛指引` AS `参赛指引`,`e`.`届次` AS `届次`,`d`.`截止时间` AS `截止时间`,`b`.`主导师` AS `主导师`,`u`.`姓名` AS `导师姓名`,`a`.`编号` AS `奖项`,`a`.`奖等` AS `奖等`,(case when (`b`.`状态` in ('草稿','待审核','已退回')) then `b`.`状态` else '已通过' end) AS `审核状态`,coalesce(`a`.`奖等`,(case when (`b`.`状态` in ('未获奖','已归档')) then '未获奖' else '待公布' end)) AS `最终结果` from (((((((`报名` `b` join `队伍` `t` on((`b`.`队伍` = `t`.`编号`))) join `赛项` `e` on((`b`.`赛项` = `e`.`编号`))) join `竞赛` `c` on((`c`.`编号` = `e`.`竞赛`))) join `竞赛届次` `d` on(((`d`.`竞赛` = `e`.`竞赛`) and (`d`.`届次` = `e`.`届次`)))) join `竞赛级别` `l` on((`l`.`编号` = `c`.`级别`))) join `用户` `u` on((`u`.`编号` = `b`.`主导师`))) left join `奖项` `a` on((`a`.`报名` = `b`.`编号`)))",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "学分认定",
+      "view_definition": "select `x`.`编号` AS `申请`,`x`.`成果标识` AS `成果标识`,`a`.`报名` AS `报名`,`x`.`奖项` AS `奖项`,`f`.`学生` AS `学生`,`x`.`规则` AS `规则`,`r`.`学分` AS `标准`,(`f`.`百分值` / 100.0) AS `核定学分` from (((`实践申请` `x` join `实践分配` `f` on((`x`.`编号` = `f`.`申请`))) join `奖项` `a` on((`x`.`奖项` = `a`.`编号`))) join `认定规则` `r` on((`r`.`编号` = `x`.`规则`))) where (`x`.`状态` = '已认定')",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "学生参赛履历",
+      "view_definition": "select `m`.`学生` AS `学生`,`u`.`姓名` AS `姓名`,`p`.`报名` AS `报名`,`p`.`项目名称` AS `项目名称`,`c`.`名称` AS `竞赛`,`p`.`届次` AS `届次`,`m`.`角色` AS `角色`,`p`.`最终结果` AS `最终结果` from (((`参赛项目` `p` join `成员` `m` on((`m`.`队伍` = `p`.`队伍`))) join `用户` `u` on((`u`.`编号` = `m`.`学生`))) join `竞赛` `c` on((`c`.`编号` = `p`.`竞赛`))) where (`p`.`审核状态` = '已通过')",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "届次占用",
+      "view_definition": "select `b`.`编号` AS `报名`,`b`.`队伍` AS `队伍`,`e`.`竞赛` AS `竞赛`,`e`.`届次` AS `届次`,`m`.`学生` AS `学生` from ((`报名` `b` join `赛项` `e` on((`e`.`编号` = `b`.`赛项`))) join `成员` `m` on((`m`.`队伍` = `b`.`队伍`)))",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "届次统计",
+      "view_definition": "select `c`.`名称` AS `竞赛`,`d`.`届次` AS `届次`,count(`p`.`报名`) AS `参赛项目数`,count(`a`.`编号`) AS `获奖项目数` from (((`竞赛届次` `d` join `竞赛` `c` on((`c`.`编号` = `d`.`竞赛`))) left join `参赛项目` `p` on(((`p`.`竞赛` = `d`.`竞赛`) and (`p`.`届次` = `d`.`届次`) and (`p`.`审核状态` = '已通过')))) left join `奖项` `a` on((`a`.`报名` = `p`.`报名`))) group by `d`.`竞赛`,`d`.`届次`,`c`.`名称`",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    },
+    {
+      "table_name": "评审进度",
+      "view_definition": "select `b`.`编号` AS `报名`,`b`.`状态` AS `状态`,count(`t`.`编号`) AS `指派人数`,count(`r`.`编号`) AS `已评人数`,round(avg(`r`.`得分`),2) AS `当前均分` from ((`报名` `b` left join `专家任务` `t` on((`b`.`编号` = `t`.`报名`))) left join `评审` `r` on((`r`.`任务` = `t`.`编号`))) group by `b`.`编号`,`b`.`状态`",
+      "security_type": "DEFINER",
+      "check_option": "NONE"
+    }
+  ],
+  "triggers": [
+    {
+      "trigger_name": "保留分配",
+      "event_manipulation": "DELETE",
+      "event_object_table": "实践分配",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '请保留分配记录';\nEND"
+    },
+    {
+      "trigger_name": "分配资格",
+      "event_manipulation": "INSERT",
+      "event_object_table": "实践分配",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT EXISTS(\n      SELECT 1 FROM 实践申请 x JOIN 参赛项目 p ON p.奖项=x.奖项 JOIN 成员 m ON m.队伍=p.队伍\n      WHERE x.编号=NEW.申请 AND x.状态='待审核' AND m.学生=NEW.学生)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '分配对象须为本队成员';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "初始日志",
+      "event_manipulation": "INSERT",
+      "event_object_table": "报名",
+      "action_order": 1,
+      "action_timing": "AFTER",
+      "action_statement": "BEGIN\n  INSERT INTO 状态历史(报名,状态) VALUES(NEW.编号,NEW.状态);\nEND"
+    },
+    {
+      "trigger_name": "变更日志",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 1,
+      "action_timing": "AFTER",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) THEN\n    INSERT INTO 状态历史(报名,状态) VALUES(NEW.编号,NEW.状态);\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "回避导师",
+      "event_manipulation": "INSERT",
+      "event_object_table": "专家任务",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (EXISTS(SELECT 1 FROM 指导指派 WHERE 报名=NEW.报名 AND 教师=NEW.教师)\n      OR EXISTS(SELECT 1 FROM 报名 WHERE 编号=NEW.报名 AND 主导师=NEW.教师)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '导师必须回避';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "固定分配",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "实践分配",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '请退回并重新申请';\nEND"
+    },
+    {
+      "trigger_name": "固定届次标识",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "竞赛届次",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.竞赛 <=> NEW.竞赛) OR NOT (OLD.届次 <=> NEW.届次)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '届次标识不可改写';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "固定成员标识",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "成员",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '请通过项目成员增删操作维护名单';\nEND"
+    },
+    {
+      "trigger_name": "固定赛项届次",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "赛项",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.竞赛 <=> NEW.竞赛) OR NOT (OLD.届次 <=> NEW.届次)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '赛项所属届次不可改写';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "固定项目赛项",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.赛项 <=> NEW.赛项) OR NOT (OLD.队伍 <=> NEW.队伍)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '项目的队伍与赛项不可改写';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "奖项资格",
+      "event_manipulation": "INSERT",
+      "event_object_table": "奖项",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (EXISTS(\n      SELECT 1 FROM 报名 WHERE 编号=NEW.报名 AND 状态 NOT IN ('已评审','已获奖','未获奖'))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '须先完成评审';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "归档齐备",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 7,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) AND (NEW.状态='已归档'\n      AND (SELECT count(*) FROM 提交材料 WHERE 作品=(SELECT max(编号) FROM 作品 WHERE 报名=NEW.编号))<>3) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '请补齐最新作品、参赛报告和答辩材料';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "报名资格",
+      "event_manipulation": "INSERT",
+      "event_object_table": "报名",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF NEW.状态<>'草稿' OR NEW.主导师 IS NULL OR CHAR_LENGTH(trim(coalesce(NEW.项目名称,'')))=0\n      OR CHAR_LENGTH(trim(coalesce(NEW.简介,'')))=0 OR NOT EXISTS(SELECT 1 FROM 成员 WHERE 队伍=NEW.队伍 AND 角色='队长')\n  THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '草稿须有队长、主导师、名称和简介';\n  END IF;\n  IF EXISTS(SELECT 1 FROM 赛项 e JOIN 竞赛届次 d USING(竞赛,届次)\n      WHERE e.编号=NEW.赛项 AND d.截止时间<NOW()) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '本届申报已截止';\n  END IF;\n  IF EXISTS(SELECT 1 FROM 届次占用 o JOIN 赛项 e ON e.编号=NEW.赛项 AND e.竞赛=o.竞赛 AND e.届次=o.届次\n      JOIN 成员 m ON m.队伍=NEW.队伍 AND m.学生=o.学生) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '成员已加入本届其他项目';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "新队员资格",
+      "event_manipulation": "INSERT",
+      "event_object_table": "成员",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (EXISTS(\n      SELECT 1 FROM 参赛项目 p JOIN 届次占用 o ON p.竞赛=o.竞赛 AND p.届次=o.届次\n      WHERE p.队伍=NEW.队伍 AND o.学生=NEW.学生)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '学生已加入本届其他项目';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "核定实践分",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "实践申请",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) AND (NEW.状态='已认定' AND (\n      OLD.状态<>'待审核' OR NOT EXISTS(SELECT 1 FROM 账号 WHERE 用户=NEW.审核人 AND 岗位='竞赛办')\n      OR NOT EXISTS(SELECT 1 FROM 证书 WHERE 奖项=NEW.奖项)\n      OR NOT ((SELECT sum(百分值) FROM 实践分配 WHERE 申请=NEW.编号) <=> (SELECT 学分*100 FROM 认定规则 WHERE 编号=NEW.规则))\n      OR (SELECT count(*) FROM 实践分配 WHERE 申请=NEW.编号)<>(SELECT count(*) FROM 成员 m JOIN 参赛项目 p ON p.队伍=m.队伍 WHERE p.奖项=NEW.奖项))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '证书、审核人、分配总额或名单不符';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "核实任务",
+      "event_manipulation": "INSERT",
+      "event_object_table": "专家任务",
+      "action_order": 2,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF ((SELECT 状态 FROM 报名 WHERE 编号=NEW.报名)<>'已提交'\n      OR NOT (NEW.作品 <=> (SELECT max(编号) FROM 作品 WHERE 报名=NEW.报名))\n      OR EXISTS(SELECT 1 FROM 评审 WHERE 报名=NEW.报名)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '作品或专家名单已锁定';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "核实申报操作者",
+      "event_manipulation": "INSERT",
+      "event_object_table": "申报历史",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT EXISTS(\n      SELECT 1 FROM 报名 b WHERE b.编号=NEW.报名 AND (\n      (NEW.动作 IN ('退回','通过') AND NEW.操作者=b.主导师 AND b.状态='待审核') OR\n      (NEW.动作 IN ('提交','撤回') AND EXISTS(SELECT 1 FROM 成员 m WHERE m.队伍=b.队伍 AND m.角色='队长' AND m.学生=NEW.操作者))))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '申报操作人与项目不匹配';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "核对评审作品",
+      "event_manipulation": "INSERT",
+      "event_object_table": "评审",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (NEW.作品 <=> (SELECT MAX(编号) FROM 作品 WHERE 报名=NEW.报名))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '请选择当前作品版本';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "流程检查",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 4,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) AND (NOT (\n      (OLD.状态='待审核' AND NEW.状态='草稿') OR\n      (OLD.状态 IN ('草稿','已退回') AND NEW.状态='待审核' AND NEW.主导师 IS NOT NULL AND EXISTS(\n      SELECT 1 FROM 赛项 e JOIN 竞赛届次 d USING(竞赛,届次) WHERE e.编号=NEW.赛项 AND d.截止时间>=NOW())) OR\n      (OLD.状态='待审核' AND NEW.状态 IN ('备赛中','已退回') AND NEW.主导师 IS NOT NULL) OR\n      (OLD.状态='备赛中' AND NEW.状态='已提交' AND EXISTS(SELECT 1 FROM 作品 JOIN 提交材料 ON 作品.编号=提交材料.作品 WHERE 报名=NEW.编号 AND 分类='作品')) OR\n      (OLD.状态='已提交' AND NEW.状态='已评审' AND EXISTS(SELECT 1 FROM 评审 WHERE 报名=NEW.编号)) OR\n      (OLD.状态='已评审' AND NEW.状态='已获奖' AND EXISTS(SELECT 1 FROM 奖项 WHERE 报名=NEW.编号)) OR\n      (OLD.状态='已评审' AND NEW.状态='未获奖') OR\n      (OLD.状态='未获奖' AND NEW.状态='已获奖' AND EXISTS(SELECT 1 FROM 奖项 WHERE 报名=NEW.编号)) OR\n      (OLD.状态='已获奖' AND NEW.状态='未获奖' AND NOT EXISTS(SELECT 1 FROM 奖项 WHERE 报名=NEW.编号)) OR\n      (OLD.状态 IN ('已获奖','未获奖') AND NEW.状态='已归档' AND (OLD.状态='未获奖' OR EXISTS(SELECT 1 FROM 奖项 JOIN 证书 ON 证书.奖项=奖项.编号 WHERE 报名=NEW.编号)))\n  )) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '阶段或前置条件不符合要求';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "申请资格",
+      "event_manipulation": "INSERT",
+      "event_object_table": "实践申请",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NEW.状态<>'待审核' OR NOT EXISTS(\n      SELECT 1 FROM 参赛项目 p JOIN 成员 m ON m.队伍=p.队伍 JOIN 证书 z ON z.奖项=p.奖项\n      JOIN 认定规则 r ON r.级别=p.级别 AND r.奖等=p.奖等\n      WHERE p.奖项=NEW.奖项 AND r.编号=NEW.规则 AND m.学生=NEW.申请人 AND m.角色='队长')\n      OR EXISTS(SELECT 1 FROM 实践申请 x JOIN 认定规则 r ON r.编号=x.规则\n      WHERE x.成果标识=NEW.成果标识 AND x.状态='已认定' AND (r.学分>=(SELECT 学分 FROM 认定规则 WHERE 编号=NEW.规则)\n      OR NOT EXISTS(SELECT 1 FROM 实践分配 WHERE 申请=x.编号 AND 学生=NEW.申请人)))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '需队长、证书、对应规则且同一成果只认最高值';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "评委身份",
+      "event_manipulation": "INSERT",
+      "event_object_table": "评审",
+      "action_order": 2,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT EXISTS(\n      SELECT 1 FROM 专家任务 WHERE 编号=NEW.任务 AND 报名=NEW.报名 AND 作品=NEW.作品)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '评审与任务不符';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "评审完成",
+      "event_manipulation": "INSERT",
+      "event_object_table": "评审",
+      "action_order": 1,
+      "action_timing": "AFTER",
+      "action_statement": "BEGIN\n  IF (NOT EXISTS(SELECT 1 FROM 评审进度 WHERE 报名=NEW.报名 AND 指派人数>已评人数)) THEN\n    UPDATE 报名 SET 状态='已评审' WHERE 编号=NEW.报名;\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "评审齐备",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 5,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) AND (NEW.状态='已评审' AND EXISTS(SELECT 1 FROM 评审进度 WHERE 报名=NEW.编号 AND 已评人数<指派人数)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '仍有教师未评审';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "账号身份",
+      "event_manipulation": "INSERT",
+      "event_object_table": "账号",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (NEW.岗位 <=> (SELECT 身份 FROM 用户 WHERE 编号=NEW.用户))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '账号与身份不一致';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定主导师",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 3,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.主导师 <=> NEW.主导师)) AND (OLD.状态 NOT IN ('草稿','已退回','待审核') OR (OLD.状态='待审核' AND OLD.主导师 IS NOT NULL)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '提交后已确定主导师';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定作品",
+      "event_manipulation": "INSERT",
+      "event_object_table": "作品",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (EXISTS(SELECT 1 FROM 专家任务 WHERE 报名=NEW.报名)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '已开始评审，作品版本已锁定';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定名册删除",
+      "event_manipulation": "DELETE",
+      "event_object_table": "成员",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (OLD.队伍 IN (SELECT 队伍 FROM 冻结名单)\n      OR (OLD.角色='队长' AND EXISTS(SELECT 1 FROM 报名 WHERE 队伍=OLD.队伍))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '不能移除队长或已冻结的成员';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定名册新增",
+      "event_manipulation": "INSERT",
+      "event_object_table": "成员",
+      "action_order": 2,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NEW.队伍 IN (SELECT 队伍 FROM 冻结名单)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '名单已冻结或已截止';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定指导",
+      "event_manipulation": "INSERT",
+      "event_object_table": "指导指派",
+      "action_order": 1,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (EXISTS(SELECT 1 FROM 专家任务 WHERE 报名=NEW.报名)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '评审分配后不可调整导师';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "锁定申报内容",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 2,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.项目名称 <=> NEW.项目名称) OR NOT (OLD.简介 <=> NEW.简介)) AND (OLD.状态 NOT IN ('草稿','已退回') OR OLD.队伍 IN (SELECT 队伍 FROM 冻结名单)) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '已提交或截止，不能修改申报内容';\n  END IF;\nEND"
+    },
+    {
+      "trigger_name": "队伍资格",
+      "event_manipulation": "UPDATE",
+      "event_object_table": "报名",
+      "action_order": 6,
+      "action_timing": "BEFORE",
+      "action_statement": "BEGIN\n  IF (NOT (OLD.状态 <=> NEW.状态)) AND (NEW.状态 IN ('待审核','备赛中')\n      AND NOT EXISTS(SELECT 1 FROM 赛项 e WHERE e.编号=NEW.赛项 AND\n      (SELECT count(*) FROM 成员 WHERE 队伍=NEW.队伍) BETWEEN e.最少人数 AND e.最多人数\n      AND NOT EXISTS(SELECT 1 FROM 成员 m JOIN 学生 s ON s.编号=m.学生 WHERE m.队伍=NEW.队伍 AND e.限定班级 NOT IN ('不限',s.班级)))) THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '人数或班级不符合赛项资格';\n  END IF;\nEND"
+    }
+  ],
+  "routines": [
+    {
+      "routine_name": "fn_student_effective_credits",
+      "routine_type": "FUNCTION",
+      "dtd_identifier": "decimal(18,2)",
+      "routine_definition": "BEGIN\n    RETURN (SELECT COALESCE(SUM(核定学分),0) FROM 学分认定 WHERE 学生=p_student_id);\nEND",
+      "sql_data_access": "READS SQL DATA",
+      "is_deterministic": "NO",
+      "security_type": "INVOKER"
+    },
+    {
+      "routine_name": "sp_review_practice_credit",
+      "routine_type": "PROCEDURE",
+      "dtd_identifier": null,
+      "routine_definition": "BEGIN\n    DECLARE v_key VARCHAR(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;\n    DECLARE v_student, v_rule, v_previous, v_old_rule INT;\n    IF p_decision IS NULL OR p_decision NOT IN ('通过','退回')\n       OR NOT EXISTS (SELECT 1 FROM 账号 WHERE 用户=p_reviewer_id AND 岗位='竞赛办') THEN\n        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '审核人或决定无效';\n    END IF;\n    SELECT 成果标识,申请人,规则 INTO v_key,v_student,v_rule\n      FROM 实践申请 WHERE 编号=p_application_id AND 状态='待审核' FOR UPDATE;\n    IF v_key IS NULL THEN\n        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '申请不存在或已审核';\n    END IF;\n    IF p_decision='退回' THEN\n        UPDATE 实践申请 SET 状态='已退回',审核人=p_reviewer_id,意见=p_comment\n         WHERE 编号=p_application_id;\n    ELSE\n        SELECT 编号,规则 INTO v_previous,v_old_rule\n          FROM 实践申请 WHERE 认定成果=v_key FOR UPDATE;\n        IF v_previous IS NOT NULL AND (\n            (SELECT 学分 FROM 认定规则 WHERE 编号=v_old_rule) >=\n            (SELECT 学分 FROM 认定规则 WHERE 编号=v_rule)\n            OR NOT EXISTS (SELECT 1 FROM 实践分配 WHERE 申请=v_previous AND 学生=v_student)\n        ) THEN\n            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '同一成果只认最高值';\n        END IF;\n        UPDATE 实践申请\n           SET 状态=IF(编号=p_application_id,'已认定','已替代'),\n               审核人=IF(编号=p_application_id,p_reviewer_id,审核人),\n               意见=IF(编号=p_application_id,p_comment,意见)\n         WHERE 编号 IN (v_previous,p_application_id)\n         ORDER BY (编号=p_application_id);\n    END IF;\nEND",
+      "sql_data_access": "MODIFIES SQL DATA",
+      "is_deterministic": "NO",
+      "security_type": "INVOKER"
+    }
+  ],
+  "parameters": [
+    {
+      "specific_name": "fn_student_effective_credits",
+      "ordinal_position": 0,
+      "parameter_mode": null,
+      "parameter_name": null,
+      "dtd_identifier": "decimal(18,2)"
+    },
+    {
+      "specific_name": "fn_student_effective_credits",
+      "ordinal_position": 1,
+      "parameter_mode": "IN",
+      "parameter_name": "p_student_id",
+      "dtd_identifier": "int"
+    },
+    {
+      "specific_name": "sp_review_practice_credit",
+      "ordinal_position": 1,
+      "parameter_mode": "IN",
+      "parameter_name": "p_application_id",
+      "dtd_identifier": "int"
+    },
+    {
+      "specific_name": "sp_review_practice_credit",
+      "ordinal_position": 2,
+      "parameter_mode": "IN",
+      "parameter_name": "p_reviewer_id",
+      "dtd_identifier": "int"
+    },
+    {
+      "specific_name": "sp_review_practice_credit",
+      "ordinal_position": 3,
+      "parameter_mode": "IN",
+      "parameter_name": "p_decision",
+      "dtd_identifier": "varchar(16)"
+    },
+    {
+      "specific_name": "sp_review_practice_credit",
+      "ordinal_position": 4,
+      "parameter_mode": "IN",
+      "parameter_name": "p_comment",
+      "dtd_identifier": "text"
+    }
+  ],
+  "explicit_indexes": [
+    "报名作品",
+    "在办申请",
+    "每项成果一次",
+    "每项成果在办",
+    "单队长",
+    "成员查询",
+    "教师待审",
+    "赛项项目",
+    "指导查询",
+    "历史查询",
+    "申报时间线",
+    "竞赛分类",
+    "届次截止"
+  ]
+}
