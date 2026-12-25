@@ -39,7 +39,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 ## 课程设计交付
 
-- [深圳大学实验 4 报告（Word）](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.docx) · [四页 A4 PDF](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.pdf) · [离线 HTML 报告](课程设计报告.html)（需保留 docs/report/screenshots 和 docs/models）
+- [深圳大学实验 4 报告（Word）](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.docx) · [22 页 A4 PDF](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.pdf) · [离线 HTML 报告](课程设计报告.html)（需保留 docs/report/screenshots 和 docs/models）
 - [概念模型 CDM](docs/models/cdm_full.svg) · [逻辑模型 LDM](docs/models/ldm_full.svg) · [物理模型 PDM](docs/models/pdm_mysql80_full.svg) · [模型元数据及 DOT 源文件](docs/models/)
 - [完整结构脚本](sql/mysql80/schema_mysql80.sql) · [分卷脚本](sql/mysql80/) · [模型复核与报告导出](docs/mysql80-deployment.md)
 - 28 张表、39 组外键、42 个 CHECK、8 个视图、13 个显式索引、31 个触发器。存储过程 `sp_review_practice_credit` 负责审核与跨届替代，函数 `fn_student_effective_credits` 汇总当前有效学分。
@@ -76,15 +76,16 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 - 工程创新、广东省创新采用对应参考赛事资料。深圳市模拟赛参考[深圳“逐梦杯”](https://hrss.sz.gov.cn/ztfw/jycy/zx/content/post_2000232.html)，未设官网。电赛链接指向[电赛培训网信息发布栏](https://www.nuedc-training.com.cn/index/news)，大数据赛项指向[清华大学赛事页](https://nercbds.tsinghua.edu.cn/bdc.html)。智能汽车和工程实践使用 HTTP 公告页，请勿在非加密页面提交个人信息。
 - 竞赛分类与官网链接由服务端和 MySQL 双重校验。链接可留空，仅允许 `https://` 或 `http://`，前端核验后以新标签页打开并设置 `noopener noreferrer`。
 
-## 重建 Pages 与四页实验报告
+## 重建 Pages 与完整实验报告
 
-使用未修改的 MySQL 演示库。构建脚本不导出真实凭据或账号摘要，遇到与已核验样例不符的数据会停止。Node.js 需要 Playwright 和本机 Chrome，随附运行环境的配置见部署指南第 6 节。以下命令从仓库根目录运行。四页报告使用本节的新脚本，旧的 export_report.cjs 仅适用于历史长版报告。
+使用未修改的 MySQL 演示库。构建脚本不导出真实凭据或账号摘要，遇到与已核验样例不符的数据会停止。Node.js 需要 Playwright 和本机 Chrome，随附运行环境的配置见部署指南第 6 节。以下命令从仓库根目录运行。静态测试和报告导出自动查找本地或 Codex 运行环境中的 Playwright，无需手动设置 NODE_PATH。collect_evidence.py 在临时库运行两套验证入口，复核已部署库结构并保存 SQL 查询结果。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-docs.txt
 .\.venv\Scripts\python.exe -B scripts/build_pages.py
 node scripts/verify_pages.cjs
 node docs/report/render.cjs --images
+.\.venv\Scripts\python.exe -B docs/report/collect_evidence.py
 .\.venv\Scripts\python.exe -B docs/report/build_word_report.py
 .\.venv\Scripts\python.exe -B scripts/build_pages.py
 node docs/report/render.cjs

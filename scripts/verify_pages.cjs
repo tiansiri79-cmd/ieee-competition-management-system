@@ -1,5 +1,5 @@
 // Run from the repository root. Serve only files under the generated project site.
-const {chromium}=require('playwright')
+const {chromium}=require('./playwright.cjs')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../site'),prefix='/ieee-competition-management-system/'
 const shots=path.resolve(__dirname,'../docs/report/screenshots')
@@ -26,7 +26,15 @@ async function verify(){
     page.on('response',r=>{if(!r.ok())errors.push([r.status(),r.url()])})
     const base='http://127.0.0.1:'+server.address().port+prefix
     const click=sel=>page.locator(sel).first().click()
-    const shot=async name=>{if(process.argv.includes("--check"))return;await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(shots,name+'.png')})}
+    const shot=async name=>{if(process.argv.includes("--check"))return;await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(shots,name+'.png'),fullPage:name==='board'})}
+    const formShot=async name=>{
+      if(process.argv.includes('--check'))return
+      await page.evaluate(()=>document.fonts.ready)
+      const drawer=await page.locator('#drawer').boundingBox()
+      const form=await page.locator('#drawer form').boundingBox()
+      const clip={...drawer,height:Math.min(drawer.height,form.y+form.height-drawer.y+12)}
+      await page.screenshot({path:path.join(shots,name+'.png'),clip})
+    }
     const login=async(id,role)=>{
       await click('[data-login="'+id+'"]')
       await page.waitForSelector('#app:visible')
@@ -42,7 +50,17 @@ async function verify(){
       await page.waitForSelector('#demo button')
       await shot('login')
       await login('admin','竞赛办')
-      await count(9);await shot('board')
+      await count(9)
+      await page.setViewportSize({width:1080,height:990})
+      await shot('board')
+      await page.setViewportSize({width:1440,height:950})
+      await card(5);await click('[data-tab="4"]');await action('审核实践学分')
+      await page.selectOption('[name="决定"]','通过')
+      await page.fill('[name="意见"]','证书和成员名单一致，团队合计 3 分。')
+      await formShot('credit')
+      await submit()
+      await page.waitForSelector('#drawer .block:has-text("已认定")')
+      await click('#close')
       await click('nav a[href="?page=events"]')
       await page.waitForSelector('.event-card');await shot('events')
       await click('nav a[href="?page=query"]')
@@ -61,7 +79,7 @@ async function verify(){
       await card(1);await action('报名审核')
       await page.selectOption('[name="决定"]','通过')
       await page.fill('[name="意见"]','项目材料齐全，审核通过')
-      await shot('review');await submit()
+      await formShot('review');await submit()
       await page.waitForSelector('#drawer .intro:has-text("备赛中")')
       await page.reload()
       await page.waitForSelector('.card[data-id="1"]:has-text("备赛中")')
@@ -80,7 +98,15 @@ async function verify(){
       await page.evaluate(async()=>{
         const {request}=await import('./static_backend.js')
         let uid=1
-        const login=async login=>{
+        const formShot=async name=>{
+      if(process.argv.includes('--check'))return
+      await page.evaluate(()=>document.fonts.ready)
+      const drawer=await page.locator('#drawer').boundingBox()
+      const form=await page.locator('#drawer form').boundingBox()
+      const clip={...drawer,height:Math.min(drawer.height,form.y+form.height-drawer.y+12)}
+      await page.screenshot({path:path.join(shots,name+'.png'),clip})
+    }
+    const login=async login=>{
           await request('/session',{login,password:'Demo@2026'})
           uid=(await request('/workspace')).uid
         }
@@ -125,7 +151,7 @@ async function verify(){
       await page.goto(base+'report.html')
       await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
       assert.deepEqual(errors,[])
-      console.log('PASS 4 logins / 9→10→9 / withdraw, resubmit, approve, reload, CSV, reset / 0 console, page or load errors')
+      console.log('PASS 4 logins / 9→10→9 / withdraw, resubmit, advisor and credit approvals, reload, CSV, reset / 0 console, page or load errors')
     }catch(e){console.error(errors,(await page.locator('body').innerText()).slice(-500),await page.locator('#toast').allTextContents());throw e}
   }finally{await browser.close()}
 }

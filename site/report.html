@@ -1,14 +1,18 @@
 <!doctype html><html lang="zh-CN"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深圳大学 · 数据库系统实验 4 · 田希睿</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e7eaed;color:#111;font:11pt/14pt "Times New Roman",SimSun,serif}
+body{counter-reset:sheet}.sheet{position:relative;counter-increment:sheet}
+.sheet:not(:first-child)::after{content:counter(sheet);position:absolute;bottom:8mm;left:0;right:0;text-align:center;font-size:10pt}
 .sheet{width:210mm;height:296mm;padding:19mm 22mm 0;background:white;margin:18px auto;box-shadow:0 4px 20px #13203019}
 main{display:flow-root}p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:#173f66}
 .cover{border-top:1.5pt solid black;text-align:center}.field{font:14pt/26pt SimSun;display:flex;width:140mm;margin:0 auto 13pt;text-align:left}
 .field span{width:32mm;white-space:pre}.field b{flex:1;text-align:center;border-bottom:1px solid black;font-weight:400}
-.images{display:flex;justify-content:space-around;align-items:center;margin:4pt 0 0}.images img{display:block;width:100%}
+.figure{display:block;max-width:100%;margin:6pt auto 0}.figure img{width:100%;display:block}
+.data{table-layout:fixed;margin:4pt 0}.data td{font:inherit;padding:var(--gap) 4pt;vertical-align:middle;overflow-wrap:anywhere;border:.6pt solid #8c9da9}.data tr:nth-child(odd){background:#f3f6f8}.data tr:first-child{font-weight:bold;background:#dce8f0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,SimSun,monospace;margin:5pt 0;padding:3pt 6pt;background:#edf3f7}
 table{border-collapse:collapse;width:100%;font-size:12pt}td{border:1px solid black;vertical-align:top;padding:6pt}
 @page{size:A4;margin:0}@media print{body{background:white}.sheet{margin:0;box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}}
-@media screen and (max-width:800px){.sheet{width:100%;height:auto;margin:6px auto;padding:6vw}.field{width:100%;font-size:13pt}.images{flex-wrap:wrap}}
+@media screen and (max-width:800px){.sheet::after{display:none}.sheet{width:100%;height:auto;margin:6px auto;padding:6vw}.field{width:100%;font-size:13pt}}
 </style></head><body>
 <div class="sheet"><main class="cover">
 <p style="font-size:22pt;line-height:44pt;margin-top:10pt;text-align:center;font-weight:700">深  圳  大  学</p>
@@ -41,46 +45,1197 @@ table{border-collapse:collapse;width:100%;font-size:12pt}td{border:1px solid bla
 <p style="font-size:12pt;line-height:16pt;margin-top:2pt;text-align:left;font-weight:400">1. Complete the database lab guide requirements and design/implement a small system. Beyond the required items, extra functions may be added. Grading: database design 30, CDM drawing/conversion 20, executable objects 20, front end 20, documentation 10.</p>
 <p style="font-size:12pt;line-height:16pt;margin-top:2pt;text-align:left;font-weight:400">2. Attach solutions to key problems, execution results, and screenshots.</p>
 <p style="font-size:12pt;line-height:16pt;margin-top:2pt;text-align:left;font-weight:400">3. Optional: record a short video of about 5 minutes to explain and demonstrate your highlights.</p>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">1. 选题 10　需求分析与权限</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:0pt;text-align:left;font-weight:400">竞赛办维护竞赛库、登记结果、经费差旅与证书并审核学分。学生组队报名、训练、提交作品和申请学分。指导教师审核所带项目，也可作为独立评委评审其他项目。</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:3pt;text-align:left;font-weight:400">九项功能依次为竞赛与级别、赛项报名、队伍管理、导师指派、计划与训练、作品与材料、评审与获奖、经费差旅与证书归档、实践学分与经验分享。项目按至少 20 个实体、7 组关系和 3 类角色验收，演示视频时长 4 分 49 秒。</p>
+<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">1. 选题 10　需求分析与角色权限</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">IEEE 荣誉班竞赛管理以一次报名为主线。一个队伍可以有多名成员，报名后会陆续产生训练、作品、评审、经费和获奖记录。最后需要回答两个问题：谁有权推进当前阶段？同一成果跨届获奖后，每位学生应计多少学分？</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">本项目按至少 20 个实体、7 组关系和 3 类角色验收。实际设计含 28 个实体、39 组关系。演示视频时长 4 分 49 秒。</p>
 </main></div>
 <div class="sheet"><main>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">2. 概念模型（CDM）</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:0pt;text-align:left;font-weight:400">28 个实体、39 组关系。&lt;pi&gt; 标出主标识属性。认定规则 1 → 0..N 实践申请，每份申请只引用一条规则。归档时校验最新作品、报告、答辩材料和获奖证书。</p>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">3. 逻辑模型（LDM）与物理模型（PDM）</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:0pt;text-align:left;font-weight:400">成员以队伍、学生为联合主键。差旅以报名、经费联合引用经费表。MySQL 8.0 的 133 个业务列含得分计算列，另有 4 个条件唯一性辅助列。导入 sql/mysql80/schema_mysql80.sql 后比对 INFORMATION_SCHEMA，28 张表、39 组外键及 42 个 CHECK 等均为 0 差异。</p>
-<div class="images">
-<a href="models/cdm_full.svg" style="width:53.0mm;max-width:100%"><img src="screenshots/cdm_full.png" alt="cdm_full"></a>
-<a href="models/ldm_full.svg" style="width:53.0mm;max-width:100%"><img src="screenshots/ldm_full.png" alt="ldm_full"></a>
-<a href="models/pdm_mysql80_full.svg" style="width:53.0mm;max-width:100%"><img src="screenshots/pdm_mysql80_full.png" alt="pdm_mysql80_full"></a>
-</div>
-<p style="font-size:9pt;line-height:12pt;margin-top:1pt;text-align:center;font-weight:400">图 1　CDM、LDM、PDM 总图（从左至右）。详图见 docs/models，对应 HTML 图片可放大。</p>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">4. 数据库可执行对象与一致性控制</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:0pt;text-align:left;font-weight:400">8 个视图中的“学分认定”只统计已认定份额。13 个显式索引含“每项成果一次”，由可空生成列保证同一成果至多一条有效记录。EXPLAIN 实测，竞赛(学科类别,推免类别) 双等值命中竞赛分类（ref，rows=1），竞赛届次(截止时间) 范围命中届次截止（range，rows=3）。</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:2pt;text-align:left;font-weight:400">31 个触发器中，28 个执行校验，另 3 个记日志或更新阶段。“回避导师”用 SIGNAL SQLSTATE &#x27;45000&#x27; 拒绝导师自评，实测错误码 1644。sp_review_practice_credit 锁定待审记录并替代旧认定。fn_student_effective_credits(9) 由 2.50 升至 4.50，回滚后恢复 2.50。</p>
-<p style="font-size:9pt;line-height:12pt;margin-top:2pt;text-align:left;font-weight:400">EXPLAIN SELECT 编号 FROM 竞赛 WHERE 学科类别=&#x27;数学建模&#x27; AND 推免类别=&#x27;I类&#x27;;</p>
-<p style="font-size:9pt;line-height:12pt;margin-top:0pt;text-align:left;font-weight:400">EXPLAIN SELECT 截止时间 FROM 竞赛届次 WHERE 截止时间 &gt;= NOW();</p>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">5. 前后端交互与运行截图</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:0pt;text-align:left;font-weight:400">本机由 Python 接收 /session、/workspace、/action 请求，使用参数绑定和 MySQL 事务。在线版沿用相同表单，在浏览器中验证、写入 localStorage，可重置。</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:0pt;text-align:left;font-weight:400"><a href="https://tiansiri79-cmd.github.io/ieee-competition-management-system/">https://tiansiri79-cmd.github.io/ieee-competition-management-system/</a></p>
-<div class="images">
-<a href="screenshots/board.png" style="width:79.5mm;max-width:100%"><img src="screenshots/board.png" alt="board"></a>
-<a href="screenshots/review.png" style="width:79.5mm;max-width:100%"><img src="screenshots/review.png" alt="review"></a>
-</div>
-<p style="font-size:9pt;line-height:12pt;margin-top:1pt;text-align:center;font-weight:400">图 2　竞赛办项目看板与主导师审核。浏览器实测撤回、重提、审批、刷新持久化及重置。</p>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">6. 部署、版本管理与验证</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:0pt;text-align:left;font-weight:400">创建空库、导入 DDL、安装 requirements.txt、配置 .env，执行 python studio.py --open。Git 的 github 与 origin 分别指向 GitHub 和 Gitee。verify_studio.py 与 studio_v4/verify_flows.py 在 MySQL 8.0.46 上均为 27/27 PASS。</p>
-<p style="font-size:10pt;line-height:13pt;margin-top:0pt;text-align:left;font-weight:400"><a href="https://github.com/tiansiri79-cmd/ieee-competition-management-system.git">https://github.com/tiansiri79-cmd/ieee-competition-management-system.git</a></p>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">1.1　角色、权限与九项基础功能</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">登录账号只确定基本身份。系统还要检查用户与当前报名的关系。例如，同一教师既可以担任某队的主导师，也可以受邀评审另一队的作品。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 1　角色权限与限制</p>
+<table class="data" style="font-size:10.5pt;line-height:13.5pt;--gap:4pt"><colgroup>
+<col style="width:15.060240963855422%">
+<col style="width:42.77108433734939%">
+<col style="width:42.168674698795186%">
+</colgroup>
+<tr>
+<td>角色</td>
+<td>可办理的业务</td>
+<td>权限边界</td>
+</tr>
+<tr>
+<td>竞赛办</td>
+<td>维护竞赛与赛项，分派评委，登记结果、经费和证书，审核学分。</td>
+<td>可查看全部项目，不能代替队长提交申请，也不能代评委打分。</td>
+</tr>
+<tr>
+<td>学生</td>
+<td>创建队伍、训练、提交作品与归档材料，查看本人履历与学分。</td>
+<td>仅访问所在队伍。只有队长可改名单、提交或撤回报名、分配学分。</td>
+</tr>
+<tr>
+<td>指导教师</td>
+<td>主导师审核报名，指导教师制定计划，受邀评委提交分项评分。</td>
+<td>仅查看指导项目。盲评只展示匿名任务与作品，导师须回避本队。</td>
+</tr>
+</table>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 2　业务入口与回归用例对照</p>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:4pt"><colgroup>
+<col style="width:9.036144578313253%">
+<col style="width:26.506024096385545%">
+<col style="width:51.204819277108435%">
+<col style="width:13.253012048192772%">
+</colgroup>
+<tr>
+<td>编号</td>
+<td>功能</td>
+<td>操作与验收依据</td>
+<td>测试</td>
+</tr>
+<tr>
+<td>01</td>
+<td>竞赛与级别</td>
+<td>按级别、推免类别和学科筛选，编辑后重连核验。</td>
+<td>19–21</td>
+</tr>
+<tr>
+<td>02</td>
+<td>赛项与报名</td>
+<td>设置届次、报名截止时间、人数上下限与限定班级。</td>
+<td>02、05</td>
+</tr>
+<tr>
+<td>03</td>
+<td>队伍组建</td>
+<td>队长按学号管理成员，提交后冻结名单。</td>
+<td>03–05</td>
+</tr>
+<tr>
+<td>04</td>
+<td>教师指派</td>
+<td>主导师通过后自动加入指导名单，禁止自评。</td>
+<td>06、08</td>
+</tr>
+<tr>
+<td>05</td>
+<td>计划与训练</td>
+<td>教师制定计划，学生在项目内提交训练日志。</td>
+<td>07</td>
+</tr>
+<tr>
+<td>06</td>
+<td>作品与材料</td>
+<td>按提交次序保留版本，分派后锁定最新作品。</td>
+<td>07–08</td>
+</tr>
+<tr>
+<td>07</td>
+<td>评审与获奖</td>
+<td>全体评委完成后算均分，再登记奖项与证书。</td>
+<td>09–11</td>
+</tr>
+<tr>
+<td>08</td>
+<td>经费差旅与归档</td>
+<td>差旅引用本项目经费，归档核验三类材料和证书。</td>
+<td>11、14</td>
+</tr>
+<tr>
+<td>09</td>
+<td>学分与经验</td>
+<td>核验成员分配，跨届只计最高值，分享参赛经验。</td>
+<td>12–15</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">三个顶层页面分别承担项目办理、竞赛检索和查询统计。项目详情将基本信息、备赛记录、作品评审、经费差旅与成果归档放在同一报名下。</p>
 </main></div>
 <div class="sheet"><main>
-<p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">V. Problem Analysis (problems encountered and solutions)</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:3pt;text-align:left;font-weight:400">1. 历史申请和当前认定共用一张表，直接对成果标识加唯一约束会阻止退回重填。改用 CASE 生成列，非目标状态返回 NULL。测试 12、13、23 验证了重填、去重与高分替代。</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:3pt;text-align:left;font-weight:400">2. 两个连接可能同时审批同一申请。过程先用 SELECT … FOR UPDATE 锁定待审行，再复核状态。测试 27 的两个连接只有一个成功，另一个收到已审核提示。测试 13 还验证了事务回滚不会丢失原分。</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:3pt;text-align:left;font-weight:400">3. 单独检查经费编号不能阻止甲项目引用乙项目的经费。建立（报名，编号）唯一键，用差旅的（报名，经费）联合引用。测试 14 拒绝跨项目行，允许同项目行。</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:3pt;text-align:left;font-weight:400">4. 只在界面过滤导师仍可被直接写入绕过。将回避约束放在专家任务插入前，同时检查主导师与指导指派。测试 08 拒绝导师自评，测试 10 在两位独立评委提交后才完成评审，均分为 88。</p>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">2. 概念模型（CDM）</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">先识别需要独立保存的事实，再决定实体间的联系。队伍描述人员组合，报名描述一次参赛行为，作品记录一次提交的内容。三者具有不同的标识和生命周期。</p>
+<a class="figure" href="models/cdm_full.svg" style="width:165mm"><img src="screenshots/cdm_full.png" alt="概念模型总览。七个主题共 28 个实体、39 组联系。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 1　概念模型总览。七个主题共 28 个实体、39 组联系。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">图例与阅读路径</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">深色标题下逐行列出实体属性。&lt;pi&gt; 表示主标识符，多行标记表示共同标识。浅色节点引用同编号的父实体。沿连线从父实体读向子实体，1 表示恰好一个，0..1 表示至多一个，0..N 表示零个或多个。</p>
+<table class="data" style="font-size:9.5pt;line-height:12.5pt;--gap:2pt"><colgroup>
+<col style="width:23.49397590361446%">
+<col style="width:43.373493975903614%">
+<col style="width:33.13253012048193%">
+</colgroup>
+<tr>
+<td>主题</td>
+<td>实体范围</td>
+<td>需要回答的问题</td>
+</tr>
+<tr>
+<td>身份与账号</td>
+<td>用户、学生、教师、账号</td>
+<td>一个账号对应谁？</td>
+</tr>
+<tr>
+<td>竞赛与赛项</td>
+<td>竞赛级别、竞赛、竞赛届次、赛项</td>
+<td>本届何时截止？</td>
+</tr>
+<tr>
+<td>组队与申报</td>
+<td>队伍、成员、报名、指导指派</td>
+<td>谁能提交和审批？</td>
+</tr>
+<tr>
+<td>备赛与材料</td>
+<td>备赛计划、训练记录、作品、提交材料</td>
+<td>哪一版可以归档？</td>
+</tr>
+<tr>
+<td>盲评与获奖</td>
+<td>专家任务、评审、奖项、证书</td>
+<td>谁评了哪一版？</td>
+</tr>
+<tr>
+<td>经费与过程留痕</td>
+<td>经费、差旅、状态历史、申报历史</td>
+<td>经费归属和操作人是谁？</td>
+</tr>
+<tr>
+<td>学分与经验</td>
+<td>认定规则、实践申请、实践分配、经验</td>
+<td>谁获得多少有效学分？</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">总图用于定位主题。以下三页逐一展开报名、评审和学分。HTML 版可点击图片打开矢量图。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">2.1　队伍、成员与申报</p>
+<a class="figure" href="models/cdm_03.svg" style="width:165mm"><img src="screenshots/cdm_03.png" alt="组队与申报。成员和指导指派分别记录两类多对多联系。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 2　组队与申报。成员和指导指派分别记录两类多对多联系。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">从成员标识到队长约束</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">同一位学生可以跨届参赛。单靠学号无法区分参赛记录，因此成员以队伍和学生共同标识。成员的角色说明谁有权代表全队提交。条件唯一索引限制每队至多一名队长，创建报名时再检查至少有一名队长。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">一个队伍可以暂时没有报名，最多对应一条报名。每份报名必须指定一个赛项和一位主导师。主导师审批通过后，系统把该教师加入指导指派，竞赛办还可追加其他教师。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">操作验证</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">测试 04 让同一学生在同届的另一赛项再次建队。报名被拒绝，之前插入的队伍和队长记录随事务回滚。测试 05 则验证截止前撤回、恢复名单编辑和退回后重提。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">2.2　独立评审、奖项与证书</p>
+<a class="figure" href="models/cdm_05.svg" style="width:165mm"><img src="screenshots/cdm_05.png" alt="盲评与获奖。评委任务绑定具体作品，每项任务最多产生一份评分。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 3　盲评与获奖。评委任务绑定具体作品，每项任务最多产生一份评分。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">专家任务关联报名、教师和作品。导师须回避所指导的项目。首份评分提交后，系统禁止再增加评委，避免评审过程中改变分母。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">每项任务只能提交一次评分。测试 09 验证一人完成时项目仍为“已提交”，测试 10 中两份得分分别为 86 和 90，均分为 88。最后一份评分触发阶段变更。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">报名至多有一条奖项记录。未获奖项目仍可归档，获奖项目还须有证书。两类项目都要补齐最新作品、参赛报告与答辩材料。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">2.3　认定规则、申请与成员份额</p>
+<a class="figure" href="models/cdm_07.svg" style="width:165mm"><img src="screenshots/cdm_07.png" alt="认定规则 1 → 0..N 实践申请。箭头从规则指向申请。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 4　认定规则 1 → 0..N 实践申请。箭头从规则指向申请。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">规则如何与申请关联</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">一条规则可以暂未使用，也可以适用于多份申请。每份申请必须引用一条规则，因此“规则”是实践申请中的非空外键。审核人可以为空，因为提交时还未审批。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">队长提交成果标识和全体成员的分配值，系统按百分之一学分保存。竞赛办核对证书、人员及合计。示例项目 7 的标准是 6 分，学生 6 和学生 9 分别获得 3.50 分和 2.50 分。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">同一成果跨届获奖时，旧认定在新申请获批前仍生效。被替代的记录继续保留，便于解释学生累计学分的变化。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">3. 逻辑模型（LDM）与 MySQL 8.0 物理模型</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">逻辑模型把联系落实为可核查的键。PK 标识一行，FK 引用父关系，AK 标记候选键，NN 表示 NOT NULL。同一表内重复出现的相同键号表示一组复合键。</p>
+<a class="figure" href="models/ldm_full.svg" style="width:165mm"><img src="screenshots/ldm_full.png" alt="逻辑模型全图。28 个关系保留业务属性与完整性约束。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 5　逻辑模型全图。28 个关系保留业务属性与完整性约束。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 3　从概念联系到关系模式</p>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:24.096385542168676%">
+<col style="width:34.93975903614458%">
+<col style="width:40.963855421686745%">
+</colgroup>
+<tr>
+<td>业务关系</td>
+<td>逻辑键</td>
+<td>约束效果</td>
+</tr>
+<tr>
+<td>用户与账号</td>
+<td>账号.用户同时是 PK 和 FK</td>
+<td>一个用户至多拥有一个登录账号。</td>
+</tr>
+<tr>
+<td>队伍与学生</td>
+<td>成员 PK（队伍，学生）</td>
+<td>同一学生不能重复加入同一队伍。</td>
+</tr>
+<tr>
+<td>教师与项目</td>
+<td>指导指派 PK（报名，教师）</td>
+<td>允许多人指导，同一指派不能重复。</td>
+</tr>
+<tr>
+<td>任务与评分</td>
+<td>评审.任务为 AK</td>
+<td>同一评委任务不能重复打分。</td>
+</tr>
+<tr>
+<td>规则与申请</td>
+<td>实践申请.规则为 FK、NN</td>
+<td>一条规则对应零至多份申请。</td>
+</tr>
+<tr>
+<td>申请与学生</td>
+<td>实践分配 PK（申请，学生）</td>
+<td>每位成员在一份申请中只有一个份额。</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">关系转换保留了 133 个业务属性。评审得分可由分项成绩确定，在逻辑层标记为计算值。后续为实现条件唯一性增加的 4 个辅助列只出现在物理层。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">3.1　逻辑模型局部图：竞赛与届次</p>
+<a class="figure" href="models/ldm_02.svg" style="width:165mm"><img src="screenshots/ldm_02.png" alt="赛项通过竞赛与届次两个字段引用同一届的报名条件。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 6　赛项通过竞赛与届次两个字段引用同一届的报名条件。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">竞赛名称、主办单位和参赛指引属于竞赛本身。截止时间随届次改变，因此以（竞赛，届次）作为竞赛届次的联合主键。新增一届只需新建届次和赛项，无需复制整份竞赛介绍。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">同一届可以开设多个赛项，候选键（竞赛，届次，名称）避免重复设置同名赛项。人数上下限和限定班级保存在赛项内，在报名提交与导师通过时复核。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">外键与关系基数的区别</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">外键从子表字段引用父表主键。图中的业务联系按父到子阅读，例如一届可以设置多个赛项，而每个赛项只属于一届。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">3.2　MySQL 8.0 物理模型（PDM）</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">数据库使用 InnoDB、utf8mb4 与严格模式。独立编号使用 INT AUTO_INCREMENT，共享用户标识和联合主键不另行自增。UQ 表示唯一索引，黄色单元格表示生成列。</p>
+<a class="figure" href="models/pdm_mysql80_full.svg" style="width:165mm"><img src="screenshots/pdm_mysql80_full.png" alt="物理模型全图。137 列中有 133 个业务列和 4 个条件唯一性辅助列。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 7　物理模型全图。137 列中有 133 个业务列和 4 个条件唯一性辅助列。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 4　物理类型与存储理由</p>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:23.49397590361446%">
+<col style="width:34.93975903614458%">
+<col style="width:41.566265060240966%">
+</colgroup>
+<tr>
+<td>对象</td>
+<td>MySQL 定义</td>
+<td>选择依据</td>
+</tr>
+<tr>
+<td>账号凭据</td>
+<td>BINARY(16)、BINARY(32)</td>
+<td>分别存储随机盐与派生摘要。</td>
+</tr>
+<tr>
+<td>提交材料、证书</td>
+<td>MEDIUMBLOB</td>
+<td>应用限制单件不超过 5,000,000 字节。</td>
+</tr>
+<tr>
+<td>到期日、截止时间</td>
+<td>DATE、DATETIME</td>
+<td>截止时间按东八区判断，日志存 UTC。</td>
+</tr>
+<tr>
+<td>金额分、百分值</td>
+<td>INT</td>
+<td>按分或百分之一学分计算，避免浮点累积误差。</td>
+</tr>
+<tr>
+<td>评审.得分</td>
+<td>INT … STORED</td>
+<td>由三项成绩计算，入库时保存结果。</td>
+</tr>
+<tr>
+<td>认定成果</td>
+<td>VARCHAR(80) … VIRTUAL</td>
+<td>仅在已认定状态生成参与唯一校验的值。</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">生成列分别承担计算和约束职责。应用只提交原始分项、角色与状态，无需另写维护得分和唯一键的更新逻辑。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">3.3　物理模型局部图：作品与评审</p>
+<a class="figure" href="models/pdm_mysql80_05.svg" style="width:165mm"><img src="screenshots/pdm_mysql80_05.png" alt="专家任务和评审的联合外键保证项目、版本与任务一致。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 8　专家任务和评审的联合外键保证项目、版本与任务一致。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">专家任务以（报名，作品）引用作品的复合唯一键。评审同时引用（任务，报名，作品），因此不能拿一个真实任务编号给另一项目或旧版本打分。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">得分生成表达式　/　01_tables.sql</p>
+<pre style="font-size:10pt;line-height:13pt">得分 INT GENERATED ALWAYS AS ((创新*4+技术*4+展示*2+5) DIV 10) STORED</pre>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">创新和技术各占 40%，展示占 20%。以 100、80、70 为例，加权后为 86 分。分项各自限制在 0 到 100 之间，非负整数先加 5 再整除 10，实现四舍五入。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">3.4　28 张表的键与约束核对</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">表 5 按主题列出主键、外键字段组、CHECK 数量和生成列。括号内的多列合计为一个外键。辅助列和得分均由数据库生成。</p>
+<table class="data" style="font-size:9pt;line-height:12pt;--gap:1.25pt"><colgroup>
+<col style="width:8.433734939759036%">
+<col style="width:13.253012048192772%">
+<col style="width:13.855421686746988%">
+<col style="width:33.13253012048193%">
+<col style="width:9.63855421686747%">
+<col style="width:21.686746987951807%">
+</colgroup>
+<tr>
+<td>主题</td>
+<td>表名</td>
+<td>PK</td>
+<td>FK 字段组</td>
+<td>CHECK</td>
+<td>生成列</td>
+</tr>
+<tr>
+<td>身份</td>
+<td>用户</td>
+<td>编号</td>
+<td>—</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>身份</td>
+<td>学生</td>
+<td>编号</td>
+<td>编号</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>身份</td>
+<td>教师</td>
+<td>编号</td>
+<td>编号</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>身份</td>
+<td>账号</td>
+<td>用户</td>
+<td>用户</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>竞赛</td>
+<td>竞赛级别</td>
+<td>编号</td>
+<td>—</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>竞赛</td>
+<td>竞赛</td>
+<td>编号</td>
+<td>级别</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>竞赛</td>
+<td>竞赛届次</td>
+<td>竞赛,届次</td>
+<td>竞赛</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>竞赛</td>
+<td>赛项</td>
+<td>编号</td>
+<td>(竞赛,届次)</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>申报</td>
+<td>队伍</td>
+<td>编号</td>
+<td>—</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>申报</td>
+<td>成员</td>
+<td>队伍,学生</td>
+<td>学生、队伍</td>
+<td>1</td>
+<td>队长队伍</td>
+</tr>
+<tr>
+<td>申报</td>
+<td>报名</td>
+<td>编号</td>
+<td>主导师、赛项、队伍</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>申报</td>
+<td>指导指派</td>
+<td>报名,教师</td>
+<td>教师、报名</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>备赛</td>
+<td>备赛计划</td>
+<td>编号</td>
+<td>报名</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>备赛</td>
+<td>训练记录</td>
+<td>编号</td>
+<td>计划、记录人</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>备赛</td>
+<td>作品</td>
+<td>编号</td>
+<td>报名</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>备赛</td>
+<td>提交材料</td>
+<td>编号</td>
+<td>作品</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>评审</td>
+<td>专家任务</td>
+<td>编号</td>
+<td>(报名,作品)、教师、报名</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>评审</td>
+<td>评审</td>
+<td>编号</td>
+<td>(报名,作品)、(任务,报名,作品)</td>
+<td>4</td>
+<td>得分</td>
+</tr>
+<tr>
+<td>评审</td>
+<td>奖项</td>
+<td>编号</td>
+<td>报名</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>评审</td>
+<td>证书</td>
+<td>编号</td>
+<td>奖项</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>留痕</td>
+<td>经费</td>
+<td>编号</td>
+<td>报名</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>留痕</td>
+<td>差旅</td>
+<td>编号</td>
+<td>(报名,经费)</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>留痕</td>
+<td>状态历史</td>
+<td>编号</td>
+<td>报名</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>留痕</td>
+<td>申报历史</td>
+<td>编号</td>
+<td>操作者、报名</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>认定</td>
+<td>认定规则</td>
+<td>编号</td>
+<td>级别</td>
+<td>2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>认定</td>
+<td>实践申请</td>
+<td>编号</td>
+<td>审核人、规则、申请人、奖项</td>
+<td>2</td>
+<td>在办奖项、待审成果、认定成果</td>
+</tr>
+<tr>
+<td>认定</td>
+<td>实践分配</td>
+<td>申请,学生</td>
+<td>学生、申请</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>认定</td>
+<td>经验</td>
+<td>编号</td>
+<td>作者、报名</td>
+<td>1</td>
+<td>—</td>
+</tr>
+</table>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 6　INFORMATION_SCHEMA 比对结果</p>
+<table class="data" style="font-size:9pt;line-height:12pt;--gap:2pt"><colgroup>
+<col style="width:19.27710843373494%">
+<col style="width:13.855421686746988%">
+<col style="width:16.867469879518072%">
+<col style="width:19.27710843373494%">
+<col style="width:16.867469879518072%">
+<col style="width:13.855421686746988%">
+</colgroup>
+<tr>
+<td>对象来源</td>
+<td>表 / 列</td>
+<td>FK / CHECK</td>
+<td>视图 / 显式索引</td>
+<td>触发器 / 例程</td>
+<td>差异</td>
+</tr>
+<tr>
+<td>合并脚本空库</td>
+<td>28 / 137</td>
+<td>39 / 42</td>
+<td>8 / 13</td>
+<td>31 / 2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>已部署演示库</td>
+<td>28 / 137</td>
+<td>39 / 42</td>
+<td>8 / 13</td>
+<td>31 / 2</td>
+<td>0</td>
+</tr>
+</table>
+<p style="font-size:10pt;line-height:14pt;margin-top:4pt;text-align:left;font-weight:400">metadata.py --deployed 两次比对均为 0 mismatches。75 个索引包含主键、约束及外键支撑索引，13 个显式索引按 02_indexes.sql 单独识别。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">4. 数据库可执行对象与一致性控制</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">4.1　视图：只汇总当前有效的分配</p>
+<pre style="font-size:10pt;line-height:13pt">CREATE VIEW 学分认定 AS
+ SELECT x.编号 AS 申请,x.成果标识,a.报名,x.奖项,f.学生,x.规则,r.学分 AS 标准,
+        f.百分值/100.0 AS 核定学分
+ FROM 实践申请 x JOIN 实践分配 f ON x.编号=f.申请
+ JOIN 奖项 a ON x.奖项=a.编号
+ JOIN 认定规则 r ON r.编号=x.规则 WHERE x.状态=&#x27;已认定&#x27;;
+
+SELECT 报名,成果标识,学生,标准,核定学分 FROM 学分认定 ORDER BY 学生;</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:13.253012048192772%">
+<col style="width:27.10843373493976%">
+<col style="width:15.060240963855422%">
+<col style="width:18.072289156626507%">
+<col style="width:26.506024096385545%">
+</colgroup>
+<tr>
+<td>报名</td>
+<td>成果标识</td>
+<td>学生</td>
+<td>标准</td>
+<td>核定学分</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ieee-007</td>
+<td>6</td>
+<td>6</td>
+<td>3.5000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ieee-007</td>
+<td>9</td>
+<td>6</td>
+<td>2.5000</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">项目 7 的两条记录都显示团队标准 6。统计个人学分时须累加核定学分，不能重复相加标准。视图的状态条件排除了待审、已退回和已替代记录。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">4.2　由生成列实现“每项成果一次”</p>
+<pre style="font-size:10pt;line-height:13pt">-- 实践申请表中的列定义（节选）
+认定成果 VARCHAR(80) GENERATED ALWAYS AS
+  (CASE WHEN 状态=&#x27;已认定&#x27; THEN 成果标识 END) VIRTUAL
+CREATE UNIQUE INDEX 每项成果一次 ON 实践申请(认定成果);</pre>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">只有已认定记录产生非空键。相同成果再次进入已认定时触发唯一性冲突，其他状态仍能保留多行。测试 13 直接尝试重复认定，数据库拒绝了该写入。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">4.3　独立业务索引与执行计划</p>
+<pre style="font-size:10pt;line-height:13pt">CREATE INDEX 竞赛分类 ON 竞赛(学科类别,推免类别);
+CREATE INDEX 届次截止 ON 竞赛届次(截止时间);
+
+EXPLAIN SELECT 编号 FROM 竞赛 WHERE 学科类别=&#x27;数学建模&#x27; AND 推免类别=&#x27;I类&#x27;;
+EXPLAIN SELECT 截止时间 FROM 竞赛届次 WHERE 截止时间&gt;=NOW();</pre>
+<table class="data" style="font-size:9.5pt;line-height:12.5pt;--gap:3pt"><colgroup>
+<col style="width:14.457831325301203%">
+<col style="width:10.843373493975903%">
+<col style="width:14.457831325301203%">
+<col style="width:12.048192771084338%">
+<col style="width:9.036144578313253%">
+<col style="width:39.1566265060241%">
+</colgroup>
+<tr>
+<td>table</td>
+<td>type</td>
+<td>key</td>
+<td>key_len</td>
+<td>rows</td>
+<td>Extra</td>
+</tr>
+<tr>
+<td>竞赛</td>
+<td>ref</td>
+<td>竞赛分类</td>
+<td>324</td>
+<td>1</td>
+<td>Using index</td>
+</tr>
+<tr>
+<td>竞赛届次</td>
+<td>range</td>
+<td>届次截止</td>
+<td>5</td>
+<td>3</td>
+<td>Using where; Using index</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">第一条查询按学科和推免类别等值匹配，第二条按截止时间做范围扫描。两条语句均未强制指定索引。rows 为本次优化器估算值，随演示数据和执行日期变化。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">4.4　触发器与学生有效学分函数</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">31 个触发器中，28 个校验业务条件，共有 30 处 SIGNAL。另 3 个分别写入初始日志、记录状态变化和自动完成评审。下面两段定义分别来自 04_triggers.sql 和 05_routines.sql。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">导师回避：先检查指导指派和主导师，再允许写入专家任务</p>
+<pre style="font-size:10pt;line-height:13pt">DELIMITER $$
+CREATE TRIGGER 回避导师 BEFORE INSERT ON 专家任务 FOR EACH ROW
+BEGIN
+  IF (EXISTS(SELECT 1 FROM 指导指派 WHERE 报名=NEW.报名
+             AND 教师=NEW.教师)
+      OR EXISTS(SELECT 1 FROM 报名 WHERE 编号=NEW.报名
+             AND 主导师=NEW.教师)) THEN
+    SIGNAL SQLSTATE &#x27;45000&#x27; SET MESSAGE_TEXT = &#x27;导师必须回避&#x27;;
+  END IF;
+END$$
+DELIMITER ;</pre>
+<pre style="font-size:10pt;line-height:13pt">INSERT INTO 专家任务(报名,教师,作品)
+SELECT 3,11,MAX(编号) FROM 作品 WHERE 报名=3;</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:38.55421686746988%">
+<col style="width:14.457831325301203%">
+<col style="width:16.867469879518072%">
+<col style="width:30.120481927710845%">
+</colgroup>
+<tr>
+<td>测试条件</td>
+<td>错误号</td>
+<td>SQLSTATE</td>
+<td>MySQL 返回消息</td>
+</tr>
+<tr>
+<td>项目 3 的主导师 11 申请评审</td>
+<td>1644</td>
+<td>45000</td>
+<td>导师必须回避</td>
+</tr>
+</table>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">累计学分：仅对当前学生的有效记录求和</p>
+<pre style="font-size:10pt;line-height:13pt">DELIMITER $$
+CREATE FUNCTION fn_student_effective_credits(p_student_id INT)
+RETURNS DECIMAL(18,2)
+READS SQL DATA
+SQL SECURITY INVOKER
+BEGIN
+    RETURN (SELECT COALESCE(SUM(核定学分),0)
+            FROM 学分认定 WHERE 学生=p_student_id);
+END$$
+DELIMITER ;</pre>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">学生登录时，工作区通过该函数取得个人有效学分。没有认定记录时返回 0.00。下列实测在新建演示库中执行，以学生 6 作为对照。</p>
+<pre style="font-size:10pt;line-height:13pt">START TRANSACTION;
+SELECT fn_student_effective_credits(9), fn_student_effective_credits(6);
+CALL sp_review_practice_credit(1,1,&#x27;通过&#x27;,&#x27;核实&#x27;);
+SELECT fn_student_effective_credits(9), fn_student_effective_credits(6);
+ROLLBACK;
+SELECT fn_student_effective_credits(9), fn_student_effective_credits(6);</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:2pt"><colgroup>
+<col style="width:48.19277108433735%">
+<col style="width:25.903614457831324%">
+<col style="width:25.903614457831324%">
+</colgroup>
+<tr>
+<td>读取时点</td>
+<td>学生 9</td>
+<td>学生 6</td>
+</tr>
+<tr>
+<td>审批前</td>
+<td>2.50</td>
+<td>3.50</td>
+</tr>
+<tr>
+<td>通过后，尚未提交</td>
+<td>4.50</td>
+<td>3.50</td>
+</tr>
+<tr>
+<td>执行 ROLLBACK 后</td>
+<td>2.50</td>
+<td>3.50</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">学生 9 的学分从 2.50 升至 4.50，回滚后恢复 2.50。学生 6 在三个时点均为 3.50。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">4.5　存储过程：审核与替代</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">下列定义取自 05_routines.sql，仅调整空白并省略注释。调用方控制事务边界。过程锁定待审申请，检查已有认定和成员资格，在一次 UPDATE 中按顺序切换两条记录。</p>
+<pre style="font-size:9.5pt;line-height:12.5pt">DELIMITER $$
+CREATE PROCEDURE sp_review_practice_credit(
+    IN p_application_id INT, IN p_reviewer_id INT,
+    IN p_decision VARCHAR(16), IN p_comment TEXT
+)
+MODIFIES SQL DATA
+SQL SECURITY INVOKER
+BEGIN
+    DECLARE v_key VARCHAR(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+    DECLARE v_student, v_rule, v_previous, v_old_rule INT;
+    IF p_decision IS NULL OR p_decision NOT IN (&#x27;通过&#x27;,&#x27;退回&#x27;)
+       OR NOT EXISTS (SELECT 1 FROM 账号
+                      WHERE 用户=p_reviewer_id AND 岗位=&#x27;竞赛办&#x27;) THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27;
+            SET MESSAGE_TEXT = &#x27;审核人或决定无效&#x27;;
+    END IF;
+    SELECT 成果标识,申请人,规则 INTO v_key,v_student,v_rule
+      FROM 实践申请 WHERE 编号=p_application_id AND 状态=&#x27;待审核&#x27; FOR UPDATE;
+    IF v_key IS NULL THEN
+        SIGNAL SQLSTATE &#x27;45000&#x27;
+            SET MESSAGE_TEXT = &#x27;申请不存在或已审核&#x27;;
+    END IF;
+    IF p_decision=&#x27;退回&#x27; THEN
+        UPDATE 实践申请 SET 状态=&#x27;已退回&#x27;,审核人=p_reviewer_id,意见=p_comment
+         WHERE 编号=p_application_id;
+    ELSE
+        SELECT 编号,规则 INTO v_previous,v_old_rule
+          FROM 实践申请 WHERE 认定成果=v_key FOR UPDATE;
+        IF v_previous IS NOT NULL AND (
+            (SELECT 学分 FROM 认定规则 WHERE 编号=v_old_rule) &gt;=
+            (SELECT 学分 FROM 认定规则 WHERE 编号=v_rule)
+            OR NOT EXISTS (SELECT 1 FROM 实践分配
+                           WHERE 申请=v_previous AND 学生=v_student)
+        ) THEN
+            SIGNAL SQLSTATE &#x27;45000&#x27;
+            SET MESSAGE_TEXT = &#x27;同一成果只认最高值&#x27;;
+        END IF;
+        UPDATE 实践申请
+           SET 状态=IF(编号=p_application_id,&#x27;已认定&#x27;,&#x27;已替代&#x27;),
+               审核人=IF(编号=p_application_id,p_reviewer_id,审核人),
+               意见=IF(编号=p_application_id,p_comment,意见)
+         WHERE 编号 IN (v_previous,p_application_id)
+         ORDER BY (编号=p_application_id);
+    END IF;
+END$$
+DELIMITER ;</pre>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">ORDER BY 让旧申请先变为“已替代”，释放唯一键。若新申请的证书、分配总额或成员名单未通过核定实践分触发器的检查，整条更新失败，旧认定继续有效。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">4.6　存储过程的执行、回滚与并发证据</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">实验 A　同一成果跨届申报更高分</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">测试 13 先认定一个 6 分成果，再由同一队长以带空格和不同大小写的标识申请 8 分。后端规范化后两份申请的成果标识均为 sample01。下列调用在隔离测试库内执行。</p>
+<pre style="font-size:10pt;line-height:13pt">SELECT SUM(核定学分) FROM 学分认定 WHERE 成果标识=&#x27;sample01&#x27;;
+START TRANSACTION;
+CALL sp_review_practice_credit(5,1,&#x27;通过&#x27;,&#x27;回滚测试&#x27;);
+SELECT SUM(核定学分) FROM 学分认定 WHERE 成果标识=&#x27;sample01&#x27;;
+ROLLBACK;
+SELECT SUM(核定学分) FROM 学分认定 WHERE 成果标识=&#x27;sample01&#x27;;</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:28.915662650602407%">
+<col style="width:22.89156626506024%">
+<col style="width:48.19277108433735%">
+</colgroup>
+<tr>
+<td>操作阶段</td>
+<td>当前有效团队分</td>
+<td>观察结果</td>
+</tr>
+<tr>
+<td>较高分申请待审</td>
+<td>6</td>
+<td>旧认定继续计分。</td>
+</tr>
+<tr>
+<td>事务内批准新申请</td>
+<td>8</td>
+<td>本连接读到较高分。</td>
+</tr>
+<tr>
+<td>主动回滚</td>
+<td>6</td>
+<td>旧认定恢复，学生 2 仍为 3.25 分。</td>
+</tr>
+<tr>
+<td>再次批准并提交</td>
+<td>8</td>
+<td>有效份额各 4 分，合计 8 分。</td>
+</tr>
+</table>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 7　提交后按申请编号读取的实际记录</p>
+<pre style="font-size:10pt;line-height:13pt">SELECT x.编号, r.学分, x.状态, x.审核人
+FROM 实践申请 x JOIN 认定规则 r ON x.规则=r.编号
+WHERE x.成果标识=&#x27;sample01&#x27; ORDER BY x.编号;</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:24.096385542168676%">
+<col style="width:24.096385542168676%">
+<col style="width:27.710843373493976%">
+<col style="width:24.096385542168676%">
+</colgroup>
+<tr>
+<td>申请编号</td>
+<td>团队标准</td>
+<td>最终状态</td>
+<td>审核人</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>已替代</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8</td>
+<td>已认定</td>
+<td>1</td>
+</tr>
+</table>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">实验 B　两个连接同时审批同一申请</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">另选仍待审核的申请 1。两个连接到达同一同步点后各自开启事务，并执行相同的 CALL。表中 A、B 为本次连接标识，哪一方首先获得锁取决于调度。</p>
+<pre style="font-size:10pt;line-height:13pt">CALL sp_review_practice_credit(1,1,&#x27;通过&#x27;,&#x27;并发审核&#x27;);</pre>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:15.060240963855422%">
+<col style="width:34.33734939759036%">
+<col style="width:50.602409638554214%">
+</colgroup>
+<tr>
+<td>连接</td>
+<td>执行结果或错误号</td>
+<td>返回消息或最终状态</td>
+</tr>
+<tr>
+<td>A</td>
+<td>1644</td>
+<td>申请不存在或已审核</td>
+</tr>
+<tr>
+<td>B</td>
+<td>提交成功</td>
+<td>已认定</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">两次执行只有一次提交。后到的连接在取得行锁后重新判断“待审核”条件，不能覆盖第一次审批的意见。两项实验都使用临时库，结束后自动清理。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">5. 前后端交互与运行截图</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">5.1　竞赛办工作区与两种运行方式</p>
+<a class="figure" href="screenshots/board.png" style="width:165mm"><img src="screenshots/board.png" alt="竞赛办工作区。浏览器在初始演示数据下显示项目看板和角色待办。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 9　竞赛办工作区。浏览器在初始演示数据下显示项目看板和角色待办。</p>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:18.67469879518072%">
+<col style="width:81.32530120481928%">
+</colgroup>
+<tr>
+<td>运行方式</td>
+<td>入口与数据路径</td>
+</tr>
+<tr>
+<td>本机模式</td>
+<td>http://127.0.0.1:8766/　Python 处理 /session、/workspace 和 /action 请求。PyMySQL 连接 MySQL 8.0.46，执行权限校验和数据库事务。</td>
+</tr>
+<tr>
+<td>在线演示</td>
+<td>GitHub Pages 加载 demo_seed.json。浏览器使用本地交互模块处理请求，数据保存在 localStorage，可一键恢复初始九个项目。</td>
+</tr>
+</table>
+<p style="font-size:10.5pt;line-height:15pt;margin-top:5pt;text-align:left;font-weight:400"><a href="https://tiansiri79-cmd.github.io/ieee-competition-management-system/">https://tiansiri79-cmd.github.io/ieee-competition-management-system/</a></p>
+<p style="font-size:10pt;line-height:14pt;margin-top:4pt;text-align:left;font-weight:400">图 9 至图 11 由 Playwright 在本机静态服务上截取。上方链接为 Pages 发布目标。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">5.2　主导师审批与实践学分审核</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">学生队长 S1002 在项目 1 撤回申请后重新提交。主导师 T003 登录并填写意见。通过后页面显示“备赛中”，刷新仍保持该状态。</p>
+<a class="figure" href="screenshots/review.png" style="width:138mm"><img src="screenshots/review.png" alt="主导师审批。T003 对“智能感知终端”填写通过意见。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 10　主导师审批。T003 对“智能感知终端”填写通过意见。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">项目 5 的审核页同时显示成果标识、两位成员的份额和证书下载入口。竞赛办核对总额后通过申请。浏览器测试随后检查详情中的“已认定”状态。</p>
+<a class="figure" href="screenshots/credit.png" style="width:138mm"><img src="screenshots/credit.png" alt="竞赛办审核项目 5。界面展示分配明细、证明材料和审批意见。"></a>
+<p style="font-size:9.5pt;line-height:14pt;margin-top:3pt;text-align:center;font-weight:400">图 11　竞赛办审核项目 5。界面展示分配明细、证明材料和审批意见。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">6. 部署流程、版本管理与回归测试</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">6.1　Windows 环境与建库顺序</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">在本机启动 MySQL Community Server 8.0.46，监听 127.0.0.1:3306。创建 utf8mb4 空库 ieee_competition，分开配置应用与测试账号。应用账号只获得业务库读写和 EXECUTE，测试账号仅管理 ieee_test_ 前缀的隔离库。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">表 8　sql/mysql80/ 导出文件</p>
+<table class="data" style="font-size:10pt;line-height:13pt;--gap:3pt"><colgroup>
+<col style="width:34.93975903614458%">
+<col style="width:65.06024096385542%">
+</colgroup>
+<tr>
+<td>脚本</td>
+<td>内容与执行顺序</td>
+</tr>
+<tr>
+<td>01_tables.sql</td>
+<td>先建立 28 张 InnoDB 表、父键、外键和 CHECK。</td>
+</tr>
+<tr>
+<td>02_indexes.sql</td>
+<td>完成报名作品索引命名，建立条件唯一与查询索引。</td>
+</tr>
+<tr>
+<td>03_views.sql</td>
+<td>创建 8 个视图，供业务查询和触发器使用。</td>
+</tr>
+<tr>
+<td>04_triggers.sql</td>
+<td>建立 31 个触发器，维护资格、状态及历史记录。</td>
+</tr>
+<tr>
+<td>05_routines.sql</td>
+<td>创建 1 个存储过程与 1 个存储函数。</td>
+</tr>
+<tr>
+<td>schema_mysql80.sql</td>
+<td>合并 01 至 05。空库导入时与分卷方式二选一。</td>
+</tr>
+<tr>
+<td>06_demo.sql</td>
+<td>可选基础演示数据。首次启动按日期补齐九个项目。</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">在仓库根目录启动 mysql 客户端，以管理账号选择空库并导入结构。</p>
+<pre style="font-size:10pt;line-height:13pt">USE ieee_competition;
+SOURCE sql/mysql80/schema_mysql80.sql</pre>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">PowerShell 中创建 Python 3.12 虚拟环境。仅在首次配置时复制模板，在本机 .env 填写口令。运行验证后启动服务。</p>
+<pre style="font-size:10pt;line-height:13pt">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -B verify_studio.py
+.\.venv\Scripts\python.exe -B studio.py --open</pre>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">6.2　Git 版本记录与远程地址</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">master 保留 V4 基线 9a68532、MySQL 迁移 539a980、模型核验 dc625d7、部署指南 c2ba212、静态交互 8342837 和初版模板报告 782061b。提交前排除口令、虚拟环境、备份和临时库。以下为本地配置的远程地址。</p>
+<p style="font-size:10pt;line-height:15pt;margin-top:4pt;text-align:left;font-weight:400">github　https://github.com/tiansiri79-cmd/ieee-competition-management-system.git</p>
+<p style="font-size:10pt;line-height:15pt;margin-top:2pt;text-align:left;font-weight:400">origin　https://gitee.com/siri-tian/ieee-competition-management-system.git</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">6.3　真实 MySQL 回归测试矩阵</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">两个入口运行同一组 27 项测试。每次分别使用合并脚本与分卷脚本创建隔离数据库。表中结果来自 MySQL 8.0.46 的实际输出，每列对应一次独立执行。</p>
+<pre style="font-size:10pt;line-height:13pt">.\.venv\Scripts\python.exe -B verify_studio.py
+.\.venv\Scripts\python.exe -B studio_v4/verify_flows.py</pre>
+<table class="data" style="font-size:9.5pt;line-height:12.5pt;--gap:2.3pt"><colgroup>
+<col style="width:9.036144578313253%">
+<col style="width:65.66265060240963%">
+<col style="width:12.650602409638553%">
+<col style="width:12.650602409638553%">
+</colgroup>
+<tr>
+<td>编号</td>
+<td>核验内容</td>
+<td>入口 A</td>
+<td>入口 B</td>
+</tr>
+<tr>
+<td>01</td>
+<td>28 表、8 视图、27 动作、九项截止日期与历史时序</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>02</td>
+<td>三角色、登录、改密与权限</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>03</td>
+<td>单队长生成列唯一索引</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>04</td>
+<td>同届跨赛项冲突与建队回滚</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>05</td>
+<td>名单冻结、撤回、退回重提与开放项目组队</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>06</td>
+<td>状态机与主导师授权</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>07</td>
+<td>作品材料前置、训练、版本</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>08</td>
+<td>导师回避与作品锁定</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>09</td>
+<td>首评后禁止提前完成</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10</td>
+<td>双专家自动完成，均分 88</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>11</td>
+<td>奖项关联、证书前置</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>12</td>
+<td>成员资格、分配总额、退回重填</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>13</td>
+<td>成果去重、审批后取最高</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>14</td>
+<td>经费正数与同项目差旅</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>15</td>
+<td>经验发布与查询</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>16</td>
+<td>跨表事务失败完整回滚</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>17</td>
+<td>重开持久化、项目及附件隔离、匿名盲评</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>18</td>
+<td>InnoDB 表检查和 39 条外键无孤立记录</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>19</td>
+<td>五级认定规则、九项竞赛分类及参赛指引</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>20</td>
+<td>数据库及服务端拒绝非法类别、危险链接与越权编辑</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>21</td>
+<td>竞赛办编辑持久化，工作区与参赛项目视图同步</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>22</td>
+<td>42 CHECK、31 触发器、存储过程与函数、合并脚本一致</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>23</td>
+<td>四项条件唯一约束、13 项索引及两个业务索引 EXPLAIN</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>24</td>
+<td>存储过程权限、回滚、替代与函数累计学分</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>25</td>
+<td>HTTP 登录、工作区、业务提交和 utf8mb4</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>26</td>
+<td>HTTP 附件上传、下载和字节校验</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>27</td>
+<td>并发审核只有一次生效</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+</table>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">入口 A 为 verify_studio.py，入口 B 为 studio_v4/verify_flows.py。两次均输出 27/27 PASS。测试覆盖身份权限、跨表回滚、重连、附件隔离和并发审核。</p>
+<p style="font-size:10pt;line-height:14pt;margin-top:5pt;text-align:left;font-weight:400">另行执行 node scripts/verify_pages.cjs --check，验证四种身份、撤回重提、审批、跨角色写入、刷新、CSV 导出和 9 → 10 → 9 项目重置。静态验证不计入上述 27 项。</p>
+</main></div>
+<div class="sheet"><main>
+<p style="font-size:15pt;line-height:22pt;margin-top:0pt;text-align:left;font-weight:700">V. Problem Analysis (problems encountered and solutions)</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">1. 保留历史申请时如何避免重复计分？</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">对成果标识直接设置唯一键会阻止退回重填；取消该限制又会让不同届次的同一成果重复计分。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">按状态生成待审成果和认定成果，分别设置唯一索引。退回后释放对应键。测试 12 验证重填，测试 13 验证 6 分替换为 8 分，直接写入第二条有效认定时被唯一约束拒绝。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">2. 两人同时点击审核通过会怎样？</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">如果先读状态、稍后无条件更新，两次请求都可能读到待审核，后一次提交还会覆盖先前的意见。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">过程把状态条件写入 SELECT … FOR UPDATE，调用方持有事务直到审批成功。测试 27 让两个连接同步提交，只有一方成功。测试 13 又在新分生效后主动回滚，确认旧分没有丢失。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">3. 为什么差旅引用了存在的经费仍可能出错？</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">经费编号存在只能说明有这笔钱，不能证明它属于当前项目。把一笔有效经费填到另一项目时，单列外键仍可能通过。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">经费表建立（报名，编号）唯一键，差旅以（报名，经费）联合引用。测试 14 让项目 3 引用项目 2 的经费，数据库拒绝；同一经费换回项目 2 后写入成功。</p>
+<p style="font-size:11.5pt;line-height:17pt;margin-top:10pt;text-align:left;font-weight:700">4. 评委下拉框已过滤导师，为什么还需要触发器？</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">页面打开后指导名单可能改变，直接执行 SQL 也会绕过下拉框。只在前端过滤不能保证每次写入都符合回避规则。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">在专家任务插入前同时检查主导师和指导指派。教师 11 评审项目 3 的写入返回 1644。测试 08 至 10 还核对了作品锁定、提前结束被拒绝和最后一份评分触发的状态更新。</p>
 <p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">VI. Lab Reflection</p>
-<p style="font-size:10.5pt;line-height:14pt;margin-top:0pt;text-align:left;font-weight:400">将 CDM 转成 LDM 时，我先用“每份申请依赖几条规则”核对关系方向，再确定外键放在申请端。转成 PDM 后，我把历史保留与当前唯一性分开处理。跨连接审批和整笔回滚让我看到，只看界面上的成功提示无法证明数据库一致。后续我会同时检查变更前后的数据、接口响应与刷新后的页面。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">画图时，我发现“申请引用规则”和“规则适用于多份申请”虽然说的是同一件事，箭头却很容易画反。我改用两个问题核对每条关系：一条申请能否没有规则？一条规则能否暂时没有申请？这两个答案分别决定了外键非空和规则端允许零份申请。</p>
+<p style="font-size:11pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:400">这次最有帮助的测试是在事务中间读取学分，再撤销审批。只检查最后的 8 分看不出旧记录是否曾被错误删除。现在我会同时检查事务内的读数、回滚后的旧值、并发连接的结果和刷新后的界面，再判断一个流程是否完成。</p>
+</main></div>
+<div class="sheet"><main>
 <p style="font-size:12pt;line-height:17pt;margin-top:6pt;text-align:left;font-weight:700">VII. Academic Integrity Statement</p>
 <p style="font-size:12pt;line-height:15pt;margin-top:3pt;text-align:left;font-weight:400">Our team solemnly promises that no dishonest conduct will occur during the project. All consequences of academic misconduct will be borne by our team members.</p>
 <p style="font-size:12pt;line-height:16pt;margin-top:8pt;text-align:left;font-weight:400">Signature (handwritten and uploaded digitally):</p>
