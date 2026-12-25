@@ -2,6 +2,14 @@
 
 MySQL Community Server 8.0.46、Python 3.12、PyMySQL 与原生 JavaScript。系统支持竞赛办、学生、指导教师三类登录角色，通过项目管理、竞赛库和查询统计三个页面提供 27 个业务动作。
 
+## GitHub Pages 交互演示
+
+[打开在线演示](https://tiansiri79-cmd.github.io/ieee-competition-management-system/) · [GitHub 仓库](https://github.com/tiansiri79-cmd/ieee-competition-management-system) · [在线实验报告](https://tiansiri79-cmd.github.io/ieee-competition-management-system/report.html)
+
+点击身份卡直接进入工作区。用 S1002 撤回并重提 #01，退出后选 T003 审核，再切换竞赛办查看结果。示例账号密码为 `Demo@2026`。本模式只在当前浏览器存储数据，不调用 Python 或 MySQL。演示账号、密码和附件均可被本机读取，请勿填写真实密码或上传个人资料。附件受浏览器存储配额限制。点击“重置演示数据”清除本浏览器的修改，恢复九个示例项目。
+
+GitHub 仓库的 Settings → Pages → Source 选择 GitHub Actions。推送 master 后，工作流直接发布 site 目录，无需数据库密钥。若从分支根目录发布，index.html 会转到 site/index.html。只有工作流部署成功后在线地址才可用。
+
 ## Windows 快速开始
 
 首次安装请按 [MySQL 部署与备份指南](docs/mysql80-deployment.md) 启动 MySQL、创建 ieee_competition 空库及独立的应用和测试账号。使用管理员在仓库根目录启动 mysql 客户端，依次执行以下命令。
@@ -31,7 +39,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 ## 课程设计交付
 
-- [离线 HTML 报告](课程设计报告.html)（需保留 docs/models） · [A4 版 PDF](docs/课程设计报告_MySQL80.pdf)
+- [深圳大学实验 4 报告（Word）](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.docx) · [四页 A4 PDF](docs/深圳大学数据库系统实验4报告_2024401045_田希睿.pdf) · [离线 HTML 报告](课程设计报告.html)（需保留 docs/report/screenshots 和 docs/models）
 - [概念模型 CDM](docs/models/cdm_full.svg) · [逻辑模型 LDM](docs/models/ldm_full.svg) · [物理模型 PDM](docs/models/pdm_mysql80_full.svg) · [模型元数据及 DOT 源文件](docs/models/)
 - [完整结构脚本](sql/mysql80/schema_mysql80.sql) · [分卷脚本](sql/mysql80/) · [模型复核与报告导出](docs/mysql80-deployment.md)
 - 28 张表、39 组外键、42 个 CHECK、8 个视图、13 个显式索引、31 个触发器。存储过程 `sp_review_practice_credit` 负责审核与跨届替代，函数 `fn_student_effective_credits` 汇总当前有效学分。
@@ -68,13 +76,31 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 - 工程创新、广东省创新采用对应参考赛事资料。深圳市模拟赛参考[深圳“逐梦杯”](https://hrss.sz.gov.cn/ztfw/jycy/zx/content/post_2000232.html)，未设官网。电赛链接指向[电赛培训网信息发布栏](https://www.nuedc-training.com.cn/index/news)，大数据赛项指向[清华大学赛事页](https://nercbds.tsinghua.edu.cn/bdc.html)。智能汽车和工程实践使用 HTTP 公告页，请勿在非加密页面提交个人信息。
 - 竞赛分类与官网链接由服务端和 MySQL 双重校验。链接可留空，仅允许 `https://` 或 `http://`，前端核验后以新标签页打开并设置 `noopener noreferrer`。
 
-## Git 与 Gitee
+## 重建 Pages 与四页实验报告
 
-主分支为 `master`。获取完整仓库后，在根目录按部署指南操作。静态托管仅能展示报告，运行系统需要本机 Python 服务和 MySQL。
+使用未修改的 MySQL 演示库。构建脚本不导出真实凭据或账号摘要，遇到与已核验样例不符的数据会停止。Node.js 需要 Playwright 和本机 Chrome，随附运行环境的配置见部署指南第 6 节。以下命令从仓库根目录运行。四页报告使用本节的新脚本，旧的 export_report.cjs 仅适用于历史长版报告。
 
 ```powershell
-git clone https://gitee.com/siri-tian/ieee-competition-management-system.git
+.\.venv\Scripts\python.exe -m pip install -r requirements-docs.txt
+.\.venv\Scripts\python.exe -B scripts/build_pages.py
+node scripts/verify_pages.cjs
+node docs/report/render.cjs --images
+.\.venv\Scripts\python.exe -B docs/report/build_word_report.py
+.\.venv\Scripts\python.exe -B scripts/build_pages.py
+node docs/report/render.cjs
+node scripts/verify_pages.cjs --check
+```
+
+首次运行静态测试会保存浏览器截图，最后的 --check 只做回归。测试内置静态 HTTP 服务。手动预览可运行 `.\.venv\Scripts\python.exe -m http.server 8080 --bind 127.0.0.1 --directory site`，再访问 http://127.0.0.1:8080/。
+
+## Git、GitHub 与 Gitee
+
+主分支为 `master`。获取完整仓库后，在根目录按部署指南操作。Pages 提供独立的浏览器演示，真实数据库模式需要本机 Python 服务和 MySQL。
+
+```powershell
+git clone -o github https://github.com/tiansiri79-cmd/ieee-competition-management-system.git
 Set-Location ieee-competition-management-system
+git remote add origin https://gitee.com/siri-tian/ieee-competition-management-system.git
 git log --oneline
 ```
 

@@ -126,10 +126,10 @@ $rt = (Get-AppxPackage 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Desc
 ```powershell
 $env:NODE_PATH = "$rt\dependencies\node\node_modules"
 & "$rt\dependencies\node\bin\node.exe" docs/models/generate.cjs
-& "$rt\dependencies\node\bin\node.exe" docs/models/export_report.cjs
+& "$rt\dependencies\node\bin\node.exe" docs/report/render.cjs
 ```
 
-三张总图提供 DOT、SVG 和单页矢量 PDF。DOT 固定坐标用 Graphviz `neato -n2` 渲染。浅色引用节点的编号指向同名父实体。修改模型后同步检查 HTML 中的示例结果、标题和解释，再重新导出报告。分发离线 HTML 时保留 docs/models 目录，单独阅读可用 PDF。
+三张总图提供 DOT、SVG 和单页矢量 PDF。DOT 固定坐标用 Graphviz `neato -n2` 渲染。浅色引用节点的编号指向同名父实体。修改模型后同步检查 HTML 中的示例结果、标题和解释，再重新导出报告。重建四页 Word 和 PDF 的完整顺序见 [README](../README.md)。分发离线 HTML 时保留 docs/models 和 docs/report/screenshots 目录，单独阅读可用 PDF。
 
 ## 7　备份、还原与排错
 
